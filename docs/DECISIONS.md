@@ -30,6 +30,8 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-022 | 2026-11-27 | An independent Python oracle must match the engine before publishing | active |
 | D-023 | 2026-11-27 | Local draft PROP-bac7c7739523 is never published; counts in proposals must come from tool output | active |
 | D-024 | 2026-11-27 | go.mod requires `go 1.27`, not 1.27.4, to match the Sprite's go1.27.3 | active |
+| D-025 | 2026-11-27 | Connectors limited by Sprite name prefix; GitHub scope is broad (no path rules in the dashboard) | active |
+| D-026 | 2026-11-27 | Jev gateway path `{base}/v1/systemone` confirmed by the Fly dashboard example (closes D-009 open item) | active |
 
 ---
 
@@ -133,3 +135,12 @@ Status values: `active`, `superseded`, `needs-verification`.
 ### D-024: Relax the Go version in go.mod
 - **Decision:** `go 1.27` instead of `go 1.27.4`.
 - **Why:** the Sprite ships go1.27.3, and with GOTOOLCHAIN=auto a 1.27.4 requirement would download a second toolchain. Nothing uses 1.27.4-only features. `make test` stays green locally on 1.27.4.
+
+### D-025: Connector access scope
+- **Decision:** both connectors use access policy `name_prefix = claimwatch-hacksgiving`, which matches exactly one Sprite. "Allow all sprites" stays off. The pre-existing `web-terminal` Sprite has no access.
+- **Finding:** the GitHub OAuth grant came back with scopes `repo` and `read:org`. GitHub showed no consent screen, probably because the Fly app was already authorized. The Fly dashboard has no path or repo restriction, so the MVP plan's "path allow pattern" control doesn't exist in the UI. SECURITY.md is corrected. Remaining controls: the Sprite prefix, no MCP write tool, and the owner-only digest-gated publish. Remove the connector after the demo.
+- **Evidence:** dashboard connector pages and the gateway list from inside the Sprite (2026-11-27 ~23:50Z).
+
+### D-026: Jev gateway path confirmed
+- **Decision:** `CLAIMWATCH_JEV_BASE_URL` is the connector URL without `/v1`. The client appends `/v1/systemone`, with no Authorization header.
+- **Evidence:** the Fly dashboard API usage example for the TypeSafeAI connector shows `POST .../gateway/typesafe/<id>/v1/systemone`, with a body of `model`, `state` and `questions` (`noul`). That matches `internal/classify`.

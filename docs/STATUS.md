@@ -36,6 +36,12 @@ Cleared to create the one Sprite. App guardrails: one Sprite, 3 live Jev calls p
 - **Evaluation (D-022, docs/EVALUATION.md):** independent Python oracle over the raw ZIPs matches the engine: diff 2,050/0/0, 62/62 per-claim results identical. Deletion-date sensitivity: 0 results change
 - **Docs:** README, SECURITY, STATUS, HANDOFF, DECISIONS, AUDIT_LOG, EVALUATION
 
+- **Connectors (2026-11-27 ~23:49–23:51Z):** GitHub (OAuth as Randym3, scopes `repo`, `read:org`) and TypeSafeAI (owner pasted the key). Both are limited to Sprite name prefix `claimwatch-hacksgiving`. Verified from inside the Sprite: the gateway list shows both, and a read-only GitHub `GET /user` returned 200 Randym3. Jev not called yet
+- **Sprite env values (no secrets; the gateway attaches credentials):**
+  - `CLAIMWATCH_GITHUB_GATEWAY_URL=https://api.sprites.dev/v1/gateway/github/<connection_id>`
+  - `CLAIMWATCH_JEV_BASE_URL=https://api.sprites.dev/v1/gateway/typesafe/<connection_id>`
+  - `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch`, `CLAIMWATCH_JEV=live`
+
 ## Built but not yet run live
 
 - Jev live adapter (`CLAIMWATCH_JEV=live`). Stub-tested only

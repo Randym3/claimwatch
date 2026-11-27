@@ -23,7 +23,9 @@ ClaimWatch is a hackathon demo. It uses **synthetic data only** and is designed 
 
 ## Known limits (honest)
 
-- **The approval CLI is a soft boundary.** Claude Code and the owner CLI run as the same user on the same Sprite, and Sprites connector grants apply per Sprite, not per process. `.claude/settings.json` denies `proposal publish` to the agent, but the real limit on GitHub writes is the connector's path allow pattern (one repo's issues). Strong separation would need separate identities or an external approval gate.
+- **The approval CLI is a soft boundary.** Claude Code and the owner CLI run as the same user on the same Sprite, and Sprites connector grants apply per Sprite, not per process. `.claude/settings.json` denies `proposal publish` to the agent, and no MCP tool can write to GitHub. Strong separation would need separate identities or an external approval gate.
+- **The GitHub connector is broader than ClaimWatch needs.** The OAuth grant has scopes `repo` and `read:org` (all of the owner's repos, read and write). The Fly dashboard (checked 2026-11-27) offers no per-path or per-repo restriction, only which Sprites may use a connection. Controls in place: the connection is limited to the Sprite name prefix `claimwatch-hacksgiving`; the app only ever POSTs to `/repos/<CLAIMWATCH_GITHUB_REPO>/issues` and only from the owner's `proposal publish`. The owner should remove the connector (or revoke the Fly app in GitHub settings) after the demo.
+- **The TypeSafe connector** forwards only `POST /v1/systemone` and `GET /v1/models` (Fly-enforced), is limited to the same Sprite prefix, and the TypeSafe account is prepaid ($4, no overage).
 - DNS-rebinding and private-address checks beyond the exact-URL allowlist are future work.
 - PTP deletion dates are treated as exclusive. Verify this against the CMS file notes.
 

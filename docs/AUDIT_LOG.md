@@ -49,6 +49,14 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 ~23:44 | agent | `sprite exec` read-only tool check | claimwatch-hacksgiving | Ubuntu 26.04.1 x86_64, go1.27.3, Claude Code 2.1.319, python3 3.13, git, gh, make, sqlite3, curl, unzip; 8 vCPU, 15 GiB RAM, 99 GB disk |
 | 2026-11-27 23:45 | agent | Corrected estimated times on the rows above, using git commit times and `date -u` | docs/AUDIT_LOG.md | earlier estimates ran ahead of the real clock |
 | 2026-11-27 23:45 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | Sprite record, go.mod 1.27 |
+| 2026-11-27 ~23:46 | agent | Opened Fly dashboard in the built-in browser | fly.io | owner couldn't sign in there; tab closed |
+| 2026-11-27 ~23:48 | agent | Claude in Chrome (owner asked): opened Sprites → Connectors, started the GitHub connector | fly.io | owner confirmed GitHub identity with a passkey; no separate consent screen was shown |
+| 2026-11-27 23:49 | owner/agent | GitHub connector created (OAuth as Randym3, scopes repo, read:org) | Fly GitHub connector (ID not recorded publicly) | access policy saved: name prefix claimwatch-hacksgiving (agent) |
+| 2026-11-27 ~23:50 | owner | Created a TypeSafe API key and pasted it into the Fly connector form | console.typesafe.ai, Fly | the key was never seen by the agent |
+| 2026-11-27 ~23:50 | agent | TypeSafeAI connector access policy saved | Fly TypeSafeAI connector (ID not recorded publicly) | name prefix claimwatch-hacksgiving |
+| 2026-11-27 ~23:51 | agent | From the Sprite: `GET /v1/gateway/list`, GitHub `GET /user`, `GET /repos/Randym3/claimwatch` (read-only) | Sprites gateway, GitHub | all 200; login Randym3; repo private, Issues on |
+| 2026-11-27 23:52 | agent | Closed the Chrome tab it opened | Chrome | |
+| 2026-11-27 23:52 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | connector records, SECURITY correction |
 
 ## Counters (keep current)
 
@@ -56,5 +64,6 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 |---|---|---|
 | Live Jev calls | 0 | 3 per UTC day (D-018) |
 | GitHub issue creations | 0 | 1 per approved proposal |
+| GitHub read-only gateway calls | 2 | as needed (free) |
 | CMS allowlisted fetches | 5 | 8 per investigation (spec guardrail) |
 | Sprites created | 1 (claimwatch-hacksgiving) | 1 total |

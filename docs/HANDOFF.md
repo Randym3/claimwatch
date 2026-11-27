@@ -61,11 +61,11 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 
 ### Sat Nov 28: qualifying day (protect it)
 - [x] Sprite CLI installed (2026-11-03) and Sprite `claimwatch-hacksgiving` created in org `randy-meneses` (2026-11-27 ~23:43Z). Run commands with `sprite exec --no-stdin -s claimwatch-hacksgiving -- …` or `sprite console -s claimwatch-hacksgiving`
-- [ ] Owner: in the Fly dashboard, add the GitHub connector (grant only that Sprite; path allow `/repos/Randym3/claimwatch/issues*`) and the TypeSafe connector (paste the key in the dashboard only)
+- [x] Connectors added 2026-11-27: GitHub (OAuth, scopes repo + read:org; the dashboard has no path rules, see SECURITY.md) and TypeSafeAI (owner pasted the key). Both limited to name prefix `claimwatch-hacksgiving`. Gateway URLs are in STATUS
 - [ ] In the Sprite: clone the repo (private, so it needs GitHub access, or make it public after a secret scan), then `make build && make test`
 - [ ] Owner: get the 4 PTP ZIPs onto the Sprite, either with `sprite file push` from `~/claimwatch-data/ptp/` on the Mac (a copy of the owner's own licensed download) or with the direct `files/zip/...` paths in STATUS. The agent must not automate a CMS download. Verify SHA-256 against STATUS
 - [ ] `init --demo`, import both versions, then `make verify-real` must PASS (diff 2,050; 62/62 claim results)
-- [ ] Discover gateway URLs with `curl -s https://api.sprites.dev/v1/gateway/list`. Set `CLAIMWATCH_JEV=live`, `CLAIMWATCH_JEV_BASE_URL`, `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch` and `CLAIMWATCH_GITHUB_GATEWAY_URL`
+- [x] Gateway URLs discovered (in STATUS). Set them in the Sprite shell before the run: `CLAIMWATCH_JEV=live`, `CLAIMWATCH_JEV_BASE_URL`, `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch`, `CLAIMWATCH_GITHUB_GATEWAY_URL`
 - [ ] Run the demo prompt in Claude inside the Sprite (expect 1 live Jev call)
 - [ ] Owner: exit Claude, run `proposal show`, then `proposal publish ID --digest SHA`. Screenshot the issue (**qualifying moment**)
 - [ ] Record the Sprite name, `/mcp` listing, Jev model and issue URL in STATUS "Live evidence" and in AUDIT_LOG
@@ -74,7 +74,7 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - [ ] Polish the README with real results. Run a final secret scan, then make the repo public
 - [ ] Record the 2–3 min video by 2pm. Post it tagging @flydotio
 - [ ] Submit the Google Form by 6pm PST (code link, demo link, 1–2 sentences, mentioning only what worked)
-- [ ] After submitting: export anything worth keeping, then the owner runs `sprite destroy` (check the exact name). Check the Fly bill on Dec 1
+- [ ] After submitting: export anything worth keeping, then the owner runs `sprite destroy` (check the exact name), removes both Fly connectors, and revokes the Fly GitHub app if no longer used. Check the Fly bill on Dec 1
 
 ### Stretch (only after the Saturday demo works)
 - [ ] Import the f2 tables (covers 36415 venipuncture as column 1, turning 3 `unknown` claims into real results)
