@@ -39,6 +39,8 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 ~23:28 | agent | `create_proposal` (local draft) | PROP-bac7c7739523 | digest bbbcd274d265…, placeholder repo, not published |
 | 2026-11-27 ~23:45 | agent | Independent oracle vs engine (local, reads licensed ZIPs, prints counts only) | v322r0, v323r0 | PASS: diff 2050/0/0, 62/62 claim results identical; deletion-exclusive variant also PASS |
 | 2026-11-27 ~23:47 | agent | Commit + `git push` (owner asked: push if evaluation is solid) | Randym3/claimwatch master | see git log |
+| 2026-11-27 ~23:55 | owner | Reviewed local draft PROP-bac7c7739523 | proposal show | retired, never to be published (D-023) |
+| 2026-11-27 ~23:57 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | review fixes, skill rule |
 
 ## Counters (keep current)
 

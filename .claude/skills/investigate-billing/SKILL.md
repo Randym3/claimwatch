@@ -22,6 +22,7 @@ Pick the tools the request actually needs. This is the usual path for a PTP upda
 - `fx-base` / `fx-cand` are FICTIONAL fixtures with invented FX codes. Simulate them on `fictional-demo`, and always say they are not CMS data.
 - `get_clinic_profile` lists what is imported. If no CMS versions are imported, say so and use the fictional pair only to demonstrate the engine.
 - In proposal text, refer to code families (for example 992xx), not individual licensed code pairs.
+- Every number or proportion you write ("2,050", "41%", "most", "none") must come straight from a tool result in this run. If you haven't computed a share, give the counts the tool returned, or leave the claim out. Use `top_code_families` from `diff_rule_versions` for family counts.
 
 ## Output format for the owner
 

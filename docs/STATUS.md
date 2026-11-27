@@ -44,7 +44,7 @@ Cleared to create the one Sprite. App guardrails: one Sprite, 3 live Jev calls p
 ## Next
 
 See the checklist in [HANDOFF.md](HANDOFF.md#remaining-checklist). Top items:
-1. Owner: review the draft with `./bin/claimwatch proposal show PROP-bac7c7739523`
+1. Owner reviewed `PROP-bac7c7739523` (2026-11-27). **Do not publish it:** placeholder repo, the old long family list, and one wrong sentence ("most added edits pair new codes with clinic E/M"; actual: 855 of 2,050 = 41%). The Sprite run creates a fresh draft
 2. Sat: one Sprite, GitHub + TypeSafe connectors, live run, owner publishes the issue
 
 ## Blockers

@@ -28,6 +28,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-020 | 2026-11-27 | Jev cleared for live use on the Sprite (prepaid, no overage) | active |
 | D-021 | 2026-11-27 | Proposals list the 10 largest code families, not all of them | active |
 | D-022 | 2026-11-27 | An independent Python oracle must match the engine before publishing | active |
+| D-023 | 2026-11-27 | Local draft PROP-bac7c7739523 is never published; counts in proposals must come from tool output | active |
 
 ---
 
@@ -123,3 +124,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 - **Decision:** `scripts/oracle.py` re-derives the diff and every per-claim result from the raw CMS ZIPs, using no Go code. `make verify-real` must PASS before a proposal is published, and again on the Sprite after import.
 - **Why:** unit tests only show the engine follows its own rules on fictional data. The oracle catches parser, filter, index and coverage bugs on the real files. It shares the *interpretation*, so semantics questions stay tracked separately (D-012).
 - **Evidence (2026-11-27):** diff added=2050 removed=0 changed=0 in both; 62/62 claim results identical. Method and limits: docs/EVALUATION.md.
+
+### D-023: Retire the first local draft; numbers come from tool output
+- **Decision:** PROP-bac7c7739523 stays a local artifact and is never published. The `investigate-billing` skill now requires every count or proportion in a proposal to come from a tool result in the same run.
+- **Evidence:** owner review on 2026-11-27. The draft said "most added edits pair new 093xx/094xx codes with the clinic's E/M… codes". Computed from `top_code_families`: 2,044 of 2,050 involve new 091xx–094xx codes, and only 855 (41%) pair a new code with a family the clinic already bills. The draft also predates D-021 and targets the placeholder repo.

@@ -56,7 +56,7 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 ### Fri Nov 27 (owner)
 - [x] Jev overage check: prepaid, no overage possible (owner, 2026-11-27)
 - [x] Run the local Claude-driven demo (agent, 2026-11-27): draft PROP-bac7c7739523
-- [ ] Owner: review that draft (`./bin/claimwatch proposal show PROP-bac7c7739523`)
+- [x] Owner reviewed that draft. Do not publish it (see STATUS)
 - [ ] Optional: record the Sprites rates in STATUS
 
 ### Sat Nov 28: qualifying day (protect it)
@@ -87,4 +87,6 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - Never run `proposal publish` yourself. It's denied in `.claude/settings.json` and reserved for the owner.
 - A schema change requires deleting `~/claimwatch-data/claimwatch.db*` and re-running `init --demo` plus both imports. Only migrations that add columns are automatic.
 - Mock Jev output is labeled MOCK. Never describe it as a live classification.
+- Every number or proportion in a proposal must come from a tool result in that run. A local draft once said "most" when the real share was 41%.
+- Facts for the Sprite run's proposal: of 2,050 added edits, 2,044 involve new 091xx–094xx codes, and 855 pair a new code with a family the clinic already bills.
 - Cut order if behind: Slack, then Jev, then polish. Never cut the Sprite plus GitHub issue.
