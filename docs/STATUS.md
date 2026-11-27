@@ -15,6 +15,8 @@ _Last updated: 2026-11-27 (Fri)_
 
 ## Done
 
+- GitHub repo created 2026-11-27: https://github.com/Randym3/claimwatch (private, Issues on, empty, nothing pushed). Set `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch` on the Sprite. Connector path pattern: `/repos/Randym3/claimwatch/issues*`
+
 - Billing self-check (owner, 2026-11-27): Fly personal org, $492 credit, no expiry shown; Claude extra usage off; Jev $4. Cleared to create the one Sprite. App guardrails unchanged: one Sprite, 3 live Jev calls per day, no retries, no paid fallbacks
 
 - Starter kit committed; `git init` done; `~/claimwatch-data/ptp/` created
