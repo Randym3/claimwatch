@@ -75,6 +75,7 @@ It's untested whether these download without the license cookie. **The owner** t
 | Step | Result | When |
 |---|---|---|
 | Sprite created | `claimwatch-hacksgiving` in org randy-meneses (Ubuntu 26.04, go1.27.3, Claude Code 2.1.319) | 2026-11-27 ~23:43Z |
+| Repo + data on Sprite | master 78d0ef6 cloned from a git bundle; 4 PTP ZIPs copied, SHA-256 match; `make test` green; imports identical to local; `make verify-real` PASS (2050/0/0, 62/62) | 2026-11-27 ~23:57Z |
 | MCP tools listed in /mcp | | |
 | CMS source fetched (hash) | R13946CP sha256 1965adae1eb5… (local Mac, not Sprite) | 2026-11-27T21:16Z |
 | Jev call | | |

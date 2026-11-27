@@ -49,7 +49,8 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - **Done and verified locally:** all 6 tools, owner CLI, real CMS fetch of R13946CP, real v32.2/v32.3 import, diff (2,050 added), simulation (SYN-CLM-0031 `no_matching_edit` → `review`), `make test` green, pushed to private `Randym3/claimwatch` `master`.
 - **Built but never run live:** the Jev live adapter and the GitHub publisher. Both are tested only against local stubs. The Sprites gateway rejects calls from outside a Sprite.
 - **Local Claude-driven demo:** done 2026-11-27 (mock Jev), draft PROP-bac7c7739523.
-- **Not started:** the Sprite and connectors, the live run, the video and the submission.
+- **Sprite ready (2026-11-27):** repo, data, imports and verify-real all done; connectors live; `~/claimwatch.env` holds the live settings.
+- **Not started:** the live Claude run on the Sprite, the published issue, the video and the submission.
 
 ## Remaining checklist
 
@@ -62,11 +63,11 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 ### Sat Nov 28: qualifying day (protect it)
 - [x] Sprite CLI installed (2026-11-03) and Sprite `claimwatch-hacksgiving` created in org `randy-meneses` (2026-11-27 ~23:43Z). Run commands with `sprite exec --no-stdin -s claimwatch-hacksgiving -- …` or `sprite console -s claimwatch-hacksgiving`
 - [x] Connectors added 2026-11-27: GitHub (OAuth, scopes repo + read:org; the dashboard has no path rules, see SECURITY.md) and TypeSafeAI (owner pasted the key). Both limited to name prefix `claimwatch-hacksgiving`. Gateway URLs are in STATUS
-- [ ] In the Sprite: clone the repo (private, so it needs GitHub access, or make it public after a secret scan), then `make build && make test`
-- [ ] Owner: get the 4 PTP ZIPs onto the Sprite, either with `sprite file push` from `~/claimwatch-data/ptp/` on the Mac (a copy of the owner's own licensed download) or with the direct `files/zip/...` paths in STATUS. The agent must not automate a CMS download. Verify SHA-256 against STATUS
-- [ ] `init --demo`, import both versions, then `make verify-real` must PASS (diff 2,050; 62/62 claim results)
+- [x] Repo on the Sprite at `/home/sprite/claimwatch` (cloned from a git bundle; the repo is private and the Sprite has no git login). `make build && make test` green. To update it: commit locally, re-bundle, `sprite file push`, then `git pull` from the bundle on the Sprite
+- [x] PTP ZIPs copied Mac → Sprite with `sprite file push` (not a CMS download). SHA-256 match STATUS
+- [x] `init --demo`, both imports, `make verify-real` PASS on the Sprite (2,050; 62/62)
 - [x] Gateway URLs discovered (in STATUS). Set them in the Sprite shell before the run: `CLAIMWATCH_JEV=live`, `CLAIMWATCH_JEV_BASE_URL`, `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch`, `CLAIMWATCH_GITHUB_GATEWAY_URL`
-- [ ] Run the demo prompt in Claude inside the Sprite (expect 1 live Jev call)
+- [ ] Owner: `sprite console -s claimwatch-hacksgiving`, then `cd ~/claimwatch && . ~/claimwatch.env && claude`, `/login` (normal login, no API key), `/mcp` to see `claimwatch`, then paste the demo prompt (MVP_OVERRIDES §7). Expect 1–2 live Jev calls
 - [ ] Owner: exit Claude, run `proposal show`, then `proposal publish ID --digest SHA`. Screenshot the issue (**qualifying moment**)
 - [ ] Record the Sprite name, `/mcp` listing, Jev model and issue URL in STATUS "Live evidence" and in AUDIT_LOG
 

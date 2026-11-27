@@ -57,6 +57,12 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 ~23:51 | agent | From the Sprite: `GET /v1/gateway/list`, GitHub `GET /user`, `GET /repos/Randym3/claimwatch` (read-only) | Sprites gateway, GitHub | all 200; login Randym3; repo private, Issues on |
 | 2026-11-27 23:52 | agent | Closed the Chrome tab it opened | Chrome | |
 | 2026-11-27 23:52 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | connector records, SECURITY correction |
+| 2026-11-27 ~23:53 | agent | `git bundle` of master (78d0ef6) pushed with `sprite file push`, cloned on the Sprite | claimwatch-hacksgiving:/home/sprite/claimwatch | committed history only; origin set to GitHub URL |
+| 2026-11-27 ~23:54 | agent | `make build && make test` on the Sprite | claimwatch-hacksgiving | green on go1.27.3, no toolchain download |
+| 2026-11-27 ~23:56 | agent | Copied the owner's licensed PTP ZIPs Mac → Sprite (`sprite file push`, not a CMS download) | /home/sprite/claimwatch-data/ptp | 4 files, SHA-256 identical to the Mac copies and STATUS |
+| 2026-11-27 ~23:57 | agent | `init --demo`, import v322r0 + v323r0, `make verify-real` on the Sprite | claimwatch-hacksgiving | 539,478 / 541,842 rows kept, 0 rejected, 0 dups; PASS 2050/0/0, 62/62 |
+| 2026-11-27 ~23:57 | agent | Wrote `/home/sprite/claimwatch.env` (gateway URLs, repo, Jev live; no secrets) | claimwatch-hacksgiving | outside the repo |
+| 2026-11-27 23:58 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | Sprite setup records |
 
 ## Counters (keep current)
 
