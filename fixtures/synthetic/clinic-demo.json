@@ -1,0 +1,796 @@
+{
+ "_note": "SYNTHETIC claims for a fictional clinic. Invented SYN- IDs and dates. No patient data. Codes are code strings only, with no descriptions. Not real claims and not a statement that any claim is payable. SYN-CLM-0031 was added so the v32.2 to v32.3 demo shows one claim-level change; it holds no rule data.",
+ "claims": [
+  {
+   "id": "SYN-CLM-0001",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Single established-patient E/M, nothing else",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-06",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0002",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "E/M with modifier 25 plus large-joint injection",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-07",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99214",
+     "modifiers": [
+      "25"
+     ],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "20610",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0003",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "E/M plus venipuncture",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-08",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "36415",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0004",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Preventive visit plus tobacco counseling",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-09",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99396",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99406",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0005",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "E/M plus therapeutic injection",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-12",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99214",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "96372",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0006",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "E/M plus cerumen removal",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-13",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "69210",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0007",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Lesion destruction plus low-level E/M",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-14",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "17110",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99212",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0008",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Skin biopsy plus premalignant lesion destruction",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-15",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "11102",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "17000",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0009",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Routine ECG plus E/M",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-16",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "93000",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99214",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0010",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Trigger point injection plus joint injection",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-19",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "20552",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "20610",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0011",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "High-level E/M plus tobacco counseling",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-20",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99215",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99406",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0012",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Preventive visit plus problem E/M with modifier 25",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-21",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99397",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99213",
+     "modifiers": [
+      "25"
+     ],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0013",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Annual wellness visit plus E/M with modifier 25",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-22",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "G0439",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99214",
+     "modifiers": [
+      "25"
+     ],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0014",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Two biopsy codes on one claim",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-23",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "11102",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "11104",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0015",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Two arthrocentesis codes on one claim",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-26",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "20610",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "20611",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0016",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Lesion destruction primary plus add-on",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-27",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "17000",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "17003",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0017",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Two office E/M codes same day",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-28",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99212",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0018",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Duplicate E/M line",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-29",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0019",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Injection with modifier 59 plus E/M",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-11-02",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "96372",
+     "modifiers": [
+      "59"
+     ],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0020",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Joint injection with modifier XS plus E/M 25",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-11-03",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99214",
+     "modifiers": [
+      "25"
+     ],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "20610",
+     "modifiers": [
+      "XS"
+     ],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0021",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "New patient E/M plus ECG plus venipuncture",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-11-04",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99204",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "93000",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 3,
+     "code": "36415",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0022",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Preventive visit plus venipuncture plus ECG",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-11-05",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99386",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "36415",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 3,
+     "code": "93000",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0023",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Transitional care management only",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-11-09",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99495",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0024",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Advance care planning plus E/M",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-11-10",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99497",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99214",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0025",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Before the Oct 1 effective date: E/M plus injection",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-09-15",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99214",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "96372",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0026",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Before the Oct 1 effective date: two arthrocentesis codes",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-09-16",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "20610",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "20611",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0027",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "scenario": "Future date (Jan 2027): E/M plus joint injection",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-11",
+   "rendering_provider": "SYN-PROV-01",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99214",
+     "modifiers": [
+      "25"
+     ],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "20610",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0028",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "rendering_provider": "SYN-PROV-01",
+   "scenario": "Out of scope payer (Medi-Cal)",
+   "payer": "Medi-Cal",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-07",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99214",
+     "modifiers": [
+      "25"
+     ],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "20610",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0029",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "rendering_provider": "SYN-PROV-01",
+   "scenario": "Out of scope setting (hospital outpatient)",
+   "payer": "Medicare fee-for-service",
+   "setting": "hospital outpatient",
+   "claim_type": "institutional",
+   "service_date": "2026-10-07",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "36415",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0030",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "rendering_provider": "SYN-PROV-01",
+   "scenario": "Missing service date",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "",
+   "lines": [
+    {
+     "line": 1,
+     "code": "99213",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "36415",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-CLM-0031",
+   "fixture_set": "clinic-demo",
+   "synthetic": true,
+   "rendering_provider": "SYN-PROV-01",
+   "scenario": "Procedure code new in October 2026 billed with an E/M visit (code strings only)",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-10-20",
+   "lines": [
+    {
+     "line": 1,
+     "code": "0930T",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "99214",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  }
+ ]
+}

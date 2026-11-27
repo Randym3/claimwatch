@@ -1,0 +1,251 @@
+{
+ "_note": "SYNTHETIC claims for a fictional clinic. Invented SYN- IDs and dates. No patient data. Codes are code strings only, with no descriptions. Not real claims and not a statement that any claim is payable. FX codes are fictional and do not exist in any code set.",
+ "claims": [
+  {
+   "id": "SYN-FX-0001",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair with indicator 0 (always flag)",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX101",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX102",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0002",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair whose indicator changes 1 -> 0 in candidate",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX101",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX103",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0003",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair with indicator 1 and modifier 59",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX101",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX103",
+     "modifiers": [
+      "59"
+     ],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0004",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair deleted in candidate",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX104",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX105",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0005",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair added in candidate",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX110",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX101",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0006",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair added with indicator 1",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX102",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX104",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0007",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair with indicator 9 (deleted at effective date)",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX108",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX109",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0008",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional single line",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX106",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0009",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional unchanged indicator 0 pair",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2027-01-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX106",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX107",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  },
+  {
+   "id": "SYN-FX-0010",
+   "fixture_set": "fictional-demo",
+   "synthetic": true,
+   "scenario": "Fictional pair before candidate effective date",
+   "payer": "Medicare fee-for-service",
+   "setting": "outpatient physician office",
+   "claim_type": "professional",
+   "service_date": "2026-12-15",
+   "rendering_provider": "SYN-PROV-99",
+   "lines": [
+    {
+     "line": 1,
+     "code": "FX110",
+     "modifiers": [],
+     "units": 1
+    },
+    {
+     "line": 2,
+     "code": "FX101",
+     "modifiers": [],
+     "units": 1
+    }
+   ]
+  }
+ ]
+}

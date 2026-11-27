@@ -1,0 +1,104 @@
+{
+ "_note": "FICTIONAL rule rows for tests and offline demos. FX codes are invented. These rows did not come from CMS and must never be presented as CMS edits.",
+ "versions": [
+  {
+   "id": "fx-base",
+   "label": "Fictional baseline (not CMS)",
+   "rows": [
+    {
+     "col1": "FX101",
+     "col2": "FX102",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "0",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX101",
+     "col2": "FX103",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "1",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX104",
+     "col2": "FX105",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "1",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX106",
+     "col2": "FX107",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "0",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX108",
+     "col2": "FX109",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "9",
+     "rationale": "Fictional fixture rationale",
+     "deletion_date": "2020-01-01"
+    }
+   ]
+  },
+  {
+   "id": "fx-cand",
+   "label": "Fictional candidate (not CMS)",
+   "rows": [
+    {
+     "col1": "FX101",
+     "col2": "FX102",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "0",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX101",
+     "col2": "FX103",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "0",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX104",
+     "col2": "FX105",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "1",
+     "rationale": "Fictional fixture rationale",
+     "deletion_date": "2026-12-31"
+    },
+    {
+     "col1": "FX106",
+     "col2": "FX107",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "0",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX108",
+     "col2": "FX109",
+     "effective_date": "2020-01-01",
+     "modifier_indicator": "9",
+     "rationale": "Fictional fixture rationale",
+     "deletion_date": "2020-01-01"
+    },
+    {
+     "col1": "FX110",
+     "col2": "FX101",
+     "effective_date": "2027-01-01",
+     "modifier_indicator": "0",
+     "rationale": "Fictional fixture rationale"
+    },
+    {
+     "col1": "FX102",
+     "col2": "FX104",
+     "effective_date": "2027-01-01",
+     "modifier_indicator": "1",
+     "rationale": "Fictional fixture rationale"
+    }
+   ]
+  }
+ ]
+}

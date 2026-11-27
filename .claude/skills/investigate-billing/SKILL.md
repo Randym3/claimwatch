@@ -16,6 +16,13 @@ Pick the tools the request actually needs. This is the usual path for a PTP upda
 5. **Simulation:** call `simulate_claims` with baseline and candidate versions on the synthetic fixture set. Report counts by result and 2 to 3 example `SYN-` claims.
 6. **Proposal:** call `create_proposal` with source IDs, findings, assumptions and test references. Give the owner the proposal ID and digest, plus the exact CLI command to review and publish it.
 
+## Versions and fixture sets
+
+- `cms_import` versions (for example `v322r0`, `v323r0`) come from CMS files the owner downloaded. Simulate them on fixture set `clinic-demo`.
+- `fx-base` / `fx-cand` are FICTIONAL fixtures with invented FX codes. Simulate them on `fictional-demo`, and always say they are not CMS data.
+- `get_clinic_profile` lists what is imported. If no CMS versions are imported, say so and use the fictional pair only to demonstrate the engine.
+- In proposal text, refer to code families (for example 992xx), not individual licensed code pairs.
+
 ## Output format for the owner
 
 - **Confirmed** (with source URL and hash)

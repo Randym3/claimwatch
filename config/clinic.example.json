@@ -5,13 +5,42 @@
   "state": "CA",
   "setting": "outpatient physician office",
   "claim_type": "professional",
-  "payers_in_scope": ["Medicare fee-for-service"],
-  "payers_out_of_scope": ["Medi-Cal", "commercial", "Medicare Advantage"],
-  "rule_families_in_scope": ["NCCI practitioner PTP edits"],
-  "rule_families_out_of_scope": ["MUE", "hospital/OPPS PTP", "coverage (LCD/NCD)", "fee schedule"],
+  "payers_in_scope": [
+    "Medicare fee-for-service"
+  ],
+  "payers_out_of_scope": [
+    "Medi-Cal",
+    "commercial",
+    "Medicare Advantage"
+  ],
+  "rule_families_in_scope": [
+    "NCCI practitioner PTP edits"
+  ],
+  "rule_families_out_of_scope": [
+    "MUE",
+    "hospital/OPPS PTP",
+    "coverage (LCD/NCD)",
+    "fee schedule"
+  ],
   "code_range_filter": {
-    "_note": "Import only PTP rows where column 1 OR column 2 matches these prefixes. Adjust after inspecting the real file.",
-    "prefixes": ["992", "993", "994", "200", "201", "110", "116", "174"]
+    "_note": "Import PTP rows where EITHER column 1 or column 2 starts with one of these prefixes (mode=either). Checked against v32.3 on 2026-11-27: mode=both missed every real change, because new edits pair new codes with the clinic's E/M, ECG, venipuncture and injection codes.",
+    "mode": "either",
+    "prefixes": [
+      "093",
+      "992",
+      "993",
+      "994",
+      "205",
+      "206",
+      "111",
+      "170",
+      "171",
+      "692",
+      "963",
+      "364",
+      "930",
+      "G04"
+    ]
   },
   "disclaimer": "A code being in range does not mean it is covered or reimbursable. Results are simulations on synthetic claims."
 }
