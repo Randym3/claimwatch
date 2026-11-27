@@ -67,6 +67,10 @@ func TestDiffFictional(t *testing.T) {
 	if len(d.Counts) != len(want) {
 		t.Errorf("unexpected categories: %v", d.Counts)
 	}
+	top := d.TopFamilies[rules.ChangeAdded]
+	if len(top) == 0 || top[0].Count != 2 || top[0].Family != "FX1xx/FX1xx" {
+		t.Errorf("top families: %+v", top)
+	}
 	// Deterministic: same diff twice.
 	d2, _ := rules.Diff(ctx, db, "fx-base", "fx-cand", 10)
 	if d2.Examples[rules.ChangeAdded][0].Col1 != d.Examples[rules.ChangeAdded][0].Col1 {

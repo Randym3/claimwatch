@@ -174,7 +174,7 @@ func Create(ctx context.Context, db *sql.DB, in Input, targetRepo string) (Propo
 			w("- No differences in the imported range.\n")
 		}
 		for _, c := range cats {
-			w("- %s: %d (code families: %s)\n", c, d.Counts[c], strings.Join(d.CodeFamilies[c], ", "))
+			w("- %s: %d (largest code families: %s)\n", c, d.Counts[c], topFamilies(d.TopFamilies[c], 10))
 		}
 		w("- Deletion dates: %s\n\n", d.DeletionSemantic)
 	}
@@ -321,6 +321,22 @@ func latestClassification(ctx context.Context, db *sql.DB, svID int64) (string, 
 		label = "Jev " + r.Model + " via Sprites connector (model probabilities, not verified accuracy)"
 	}
 	return label + ": " + strings.Join(parts, "; "), true
+}
+
+// topFamilies renders the n largest family pairs and how many were left out.
+func topFamilies(fs []rules.FamilyCount, n int) string {
+	var parts []string
+	for i, f := range fs {
+		if i == n {
+			break
+		}
+		parts = append(parts, fmt.Sprintf("%s %d", f.Family, f.Count))
+	}
+	out := strings.Join(parts, ", ")
+	if len(fs) > n {
+		out += fmt.Sprintf(", and %d more", len(fs)-n)
+	}
+	return out
 }
 
 func orUnknown(s *string) string {

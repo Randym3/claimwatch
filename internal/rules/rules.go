@@ -318,13 +318,15 @@ type Change struct {
 
 // DiffResult summarizes changes from one version to another.
 type DiffResult struct {
-	From             Version             `json:"from"`
-	To               Version             `json:"to"`
-	Counts           map[string]int      `json:"counts"`
-	Examples         map[string][]Change `json:"examples"`
-	ExampleLimit     int                 `json:"example_limit"`
-	CodeFamilies     map[string][]string `json:"code_families"`
-	DeletionSemantic string              `json:"deletion_date_semantics"`
+	From         Version             `json:"from"`
+	To           Version             `json:"to"`
+	Counts       map[string]int      `json:"counts"`
+	Examples     map[string][]Change `json:"examples"`
+	ExampleLimit int                 `json:"example_limit"`
+	CodeFamilies map[string][]string `json:"code_families"`
+	// TopFamilies lists family pairs per category, largest first.
+	TopFamilies      map[string][]FamilyCount `json:"top_code_families"`
+	DeletionSemantic string                   `json:"deletion_date_semantics"`
 	// ExcludedNotInBoth counts rows skipped because their column 1 code is
 	// only inside one version's imported tables (CMS moves table boundaries
 	// between releases; those rows are not real changes).
@@ -370,9 +372,10 @@ func Diff(ctx context.Context, db *sql.DB, fromID, toID string, exampleLimit int
 		Counts:           map[string]int{},
 		Examples:         map[string][]Change{},
 		CodeFamilies:     map[string][]string{},
+		TopFamilies:      map[string][]FamilyCount{},
 		DeletionSemantic: DeletionSemantics,
 	}
-	families := map[string]map[string]bool{}
+	families := map[string]map[string]int{}
 	inBoth := func(col1 string) bool {
 		if from.Kind != KindCMS {
 			return true
@@ -390,9 +393,9 @@ func Diff(ctx context.Context, db *sql.DB, fromID, toID string, exampleLimit int
 		c.Before, c.After = before, after
 		res.Examples[cat] = append(res.Examples[cat], c)
 		if families[cat] == nil {
-			families[cat] = map[string]bool{}
+			families[cat] = map[string]int{}
 		}
-		families[cat][family(c.Col1)+"/"+family(c.Col2)] = true
+		families[cat][family(c.Col1)+"/"+family(c.Col2)]++
 	}
 	ga, gb := groups(a), groups(b)
 	for _, k := range sortedGroupKeys(gb) {
@@ -445,13 +448,28 @@ func Diff(ctx context.Context, db *sql.DB, fromID, toID string, exampleLimit int
 	}
 	for cat, fs := range families {
 		list := make([]string, 0, len(fs))
-		for f := range fs {
+		top := make([]FamilyCount, 0, len(fs))
+		for f, n := range fs {
 			list = append(list, f)
+			top = append(top, FamilyCount{Family: f, Count: n})
 		}
 		sort.Strings(list)
+		sort.Slice(top, func(i, j int) bool {
+			if top[i].Count != top[j].Count {
+				return top[i].Count > top[j].Count
+			}
+			return top[i].Family < top[j].Family
+		})
 		res.CodeFamilies[cat] = list
+		res.TopFamilies[cat] = top
 	}
 	return res, nil
+}
+
+// FamilyCount is a code-family pair (for example 093xx/992xx) and its row count.
+type FamilyCount struct {
+	Family string `json:"family"`
+	Count  int    `json:"count"`
 }
 
 // family returns a code family label such as 992xx.

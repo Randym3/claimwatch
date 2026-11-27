@@ -25,6 +25,9 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-017 | 2026-11-27 | Demo claim SYN-CLM-0031 added (owner approved) | active |
 | D-018 | 2026-11-27 | Local Jev allowance 3 live calls/day, no retries | active |
 | D-019 | 2026-11-27 | Work lands on `master` via a branch; repo private until Sunday | active |
+| D-020 | 2026-11-27 | Jev cleared for live use on the Sprite (prepaid, no overage) | active |
+| D-021 | 2026-11-27 | Proposals list the 10 largest code families, not all of them | active |
+| D-022 | 2026-11-27 | An independent Python oracle must match the engine before publishing | active |
 
 ---
 
@@ -76,6 +79,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 - **Decision:** an edit applies on and before its deletion date (`date <= deletion`). Rows where effective date = deletion date and indicator = 9 are treated as never in effect.
 - **Evidence:** in v32.3 f4, deletion dates cluster on quarter ends (about 197k on 12/31, plus 6/30, 3/31, 9/30). All 65,548 rows with effective = deletion carry indicator 9.
 - **Status:** needs-verification against the CMS NCCI documentation ("How to use the NCCI PTP edit files").
+- **Sensitivity (2026-11-27):** flipping to exclusive deletion dates changes 0 of 62 demo claim results (`make verify-real ORACLE_FLAGS=--deletion-exclusive`).
 
 ### D-013: Import filter mode=either
 - **Decision:** keep a PTP row if either code starts with a clinic prefix. Prefixes: 093, 992, 993, 994, 205, 206, 111, 170, 171, 692, 963, 364, 930, G04.
@@ -106,3 +110,16 @@ Status values: `active`, `superseded`, `needs-verification`.
 ### D-019: Git flow
 - **Decision:** work happens on a branch, then is fast-forwarded into `master`. The repo `Randym3/claimwatch` stays private until a secret scan on Sunday.
 - **Evidence:** commits 38b509c, a1fa202 and 32376f4, pushed 2026-11-27.
+
+### D-020: Jev is cleared for live use
+- **Decision:** live Jev calls are allowed on the Sprite under the D-018 guardrails.
+- **Evidence:** owner on 2026-11-27: the TypeSafe account is prepaid ($4) and can't go into overage.
+
+### D-021: Cap code families in proposals
+- **Decision:** the diff returns `top_code_families` (family pair + count, largest first). Proposal bodies show the 10 largest plus "and N more".
+- **Why:** the first local demo draft (PROP-bac7c7739523) listed about 140 family pairs on one line, which is unreadable in a GitHub issue. The full list is still in the diff tool output.
+
+### D-022: Independent oracle as an acceptance check
+- **Decision:** `scripts/oracle.py` re-derives the diff and every per-claim result from the raw CMS ZIPs, using no Go code. `make verify-real` must PASS before a proposal is published, and again on the Sprite after import.
+- **Why:** unit tests only show the engine follows its own rules on fictional data. The oracle catches parser, filter, index and coverage bugs on the real files. It shares the *interpretation*, so semantics questions stay tracked separately (D-012).
+- **Evidence (2026-11-27):** diff added=2050 removed=0 changed=0 in both; 62/62 claim results identical. Method and limits: docs/EVALUATION.md.

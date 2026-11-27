@@ -1,4 +1,4 @@
-.PHONY: help build test vet fmt-check race demo-offline clean
+.PHONY: help build test vet fmt-check race demo-offline verify-real clean
 
 GO ?= go
 BIN := bin/claimwatch
@@ -27,6 +27,12 @@ demo-offline: build ## Offline demo on fictional fixtures (temp data dir)
 	./$(BIN) diff --from fx-base --to fx-cand --examples 2 && \
 	./$(BIN) simulate --set fictional-demo --baseline fx-base --candidate fx-cand --examples 2 && \
 	echo "offline demo data dir: $$d"
+
+PTP_DATA ?= $(HOME)/claimwatch-data/ptp
+ORACLE_FLAGS ?=
+
+verify-real: build ## Independent oracle vs engine on the real imported PTP data
+	@./scripts/verify_real.sh "$(PTP_DATA)" "$(BIN)" $(ORACLE_FLAGS)
 
 clean:
 	rm -rf bin

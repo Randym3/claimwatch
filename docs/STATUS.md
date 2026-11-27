@@ -13,7 +13,7 @@ Companion docs: [HANDOFF.md](HANDOFF.md) (orientation and remaining checklist), 
 | Credit expiry (date, time, TZ) | none shown (owner) | 2026-11-27 |
 | Sprites rates (active CPU/mem, storage) | not recorded yet | |
 | Claude extra usage OFF? | yes (owner) | 2026-11-27 |
-| Jev credit / overage possible? | $4 credit; overage not checked yet. Jev bills ~$0.042 per million input tokens, and one triage call is a few thousand tokens | 2026-11-27 |
+| Jev credit / overage possible? | $4 prepaid credit; no overage possible (prepaid, per owner). Jev bills ~$0.042 per million input tokens | 2026-11-27 (owner) |
 
 Cleared to create the one Sprite. App guardrails: one Sprite, 3 live Jev calls per day, no retries, no paid fallbacks (D-018).
 
@@ -32,7 +32,9 @@ Cleared to create the one Sprite. App guardrails: one Sprite, 3 live Jev calls p
 - **Real diff v32.2 → v32.3:** 2,050 edits added, all effective 2026-10-01, mostly new 093xx/094xx codes paired with clinic codes. No pair between previously billed clinic codes changed. 2,658 rows excluded because of the table-boundary shift (D-016). Cross-checked against the raw files
 - **Simulation (31 claims):** 1 changed. SYN-CLM-0031 goes `no_matching_edit` → `review` (D-017). Candidate per claim: flag 1, review 15, no_matching_edit 9, unknown 4, not_applicable 2
 - **Safety checks observed:** the agent's `proposal publish` attempt was blocked by settings. Licensed ZIPs were never tracked by git
-- **Docs:** README, SECURITY, STATUS, HANDOFF, DECISIONS, AUDIT_LOG
+- **Local agent demo run (2026-11-27, via MCP in Claude Code):** profile → fetch R13946CP + R13829CP → mock triage → diff → simulate → draft `PROP-bac7c7739523` (digest `bbbcd274d265…`, placeholder repo). Proposal family list capped afterwards (D-021)
+- **Evaluation (D-022, docs/EVALUATION.md):** independent Python oracle over the raw ZIPs matches the engine: diff 2,050/0/0, 62/62 per-claim results identical. Deletion-date sensitivity: 0 results change
+- **Docs:** README, SECURITY, STATUS, HANDOFF, DECISIONS, AUDIT_LOG, EVALUATION
 
 ## Built but not yet run live
 
@@ -42,7 +44,7 @@ Cleared to create the one Sprite. App guardrails: one Sprite, 3 live Jev calls p
 ## Next
 
 See the checklist in [HANDOFF.md](HANDOFF.md#remaining-checklist). Top items:
-1. Owner: check whether Jev can overage; run the local Claude-driven demo
+1. Owner: review the draft with `./bin/claimwatch proposal show PROP-bac7c7739523`
 2. Sat: one Sprite, GitHub + TypeSafe connectors, live run, owner publishes the issue
 
 ## Blockers

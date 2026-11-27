@@ -1,6 +1,6 @@
 # Handoff for the next agent
 
-Read this first if you're picking up ClaimWatch in a new session. Then read, in order: `CLAUDE.md` (hard rules), `MVP_OVERRIDES.md` (scope), `docs/STATUS.md` (live state), `docs/DECISIONS.md` (why things are the way they are) and `docs/AUDIT_LOG.md` (what has touched the outside world).
+Read this first if you're picking up ClaimWatch in a new session. Then read, in order: `CLAUDE.md` (hard rules), `MVP_OVERRIDES.md` (scope), `docs/STATUS.md` (live state), `docs/DECISIONS.md` (why things are the way they are), `docs/AUDIT_LOG.md` (what has touched the outside world) and `docs/EVALUATION.md` (how results are checked).
 
 ## What this is
 
@@ -48,13 +48,15 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 
 - **Done and verified locally:** all 6 tools, owner CLI, real CMS fetch of R13946CP, real v32.2/v32.3 import, diff (2,050 added), simulation (SYN-CLM-0031 `no_matching_edit` → `review`), `make test` green, pushed to private `Randym3/claimwatch` `master`.
 - **Built but never run live:** the Jev live adapter and the GitHub publisher. Both are tested only against local stubs. The Sprites gateway rejects calls from outside a Sprite.
-- **Not started:** the Sprite and connectors, the Claude-driven demo run, the video and the submission.
+- **Local Claude-driven demo:** done 2026-11-27 (mock Jev), draft PROP-bac7c7739523.
+- **Not started:** the Sprite and connectors, the live run, the video and the submission.
 
 ## Remaining checklist
 
 ### Fri Nov 27 (owner)
-- [ ] Check in console.typesafe.ai whether Jev overages can happen once the $4 runs out
-- [ ] Run the local Claude-driven demo and review the draft proposal
+- [x] Jev overage check: prepaid, no overage possible (owner, 2026-11-27)
+- [x] Run the local Claude-driven demo (agent, 2026-11-27): draft PROP-bac7c7739523
+- [ ] Owner: review that draft (`./bin/claimwatch proposal show PROP-bac7c7739523`)
 - [ ] Optional: record the Sprites rates in STATUS
 
 ### Sat Nov 28: qualifying day (protect it)
@@ -62,7 +64,7 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - [ ] Owner: in the Fly dashboard, add the GitHub connector (grant only that Sprite; path allow `/repos/Randym3/claimwatch/issues*`) and the TypeSafe connector (paste the key in the dashboard only)
 - [ ] In the Sprite: clone the repo (private, so it needs GitHub access, or make it public after a secret scan), then `make build && make test`
 - [ ] Owner: get the 4 PTP ZIPs onto the Sprite (direct `files/zip/...` paths are in STATUS; the agent must not automate this). Verify SHA-256 against STATUS
-- [ ] `init --demo`, import both versions, and confirm the diff and simulation match the local numbers
+- [ ] `init --demo`, import both versions, then `make verify-real` must PASS (diff 2,050; 62/62 claim results)
 - [ ] Discover gateway URLs with `curl -s https://api.sprites.dev/v1/gateway/list`. Set `CLAIMWATCH_JEV=live`, `CLAIMWATCH_JEV_BASE_URL`, `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch` and `CLAIMWATCH_GITHUB_GATEWAY_URL`
 - [ ] Run the demo prompt in Claude inside the Sprite (expect 1 live Jev call)
 - [ ] Owner: exit Claude, run `proposal show`, then `proposal publish ID --digest SHA`. Screenshot the issue (**qualifying moment**)

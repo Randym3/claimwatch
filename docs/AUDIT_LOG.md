@@ -29,6 +29,16 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 ~23:08 | agent | `gh repo create claimwatch --private` (owner asked) | github.com/Randym3/claimwatch | private, Issues on |
 | 2026-11-27 23:09 | agent | Commit, fast-forward `master`, `git push -u origin master` (owner asked) | Randym3/claimwatch | 32376f4 pushed. No data or secret files tracked |
 | 2026-11-27 23:15 | agent | Added decision, audit and handoff logs; CLAUDE.md rule to keep them current (owner asked) | docs/ | local commit |
+| 2026-11-27 ~23:18 | agent | `git push` (owner asked) | Randym3/claimwatch master | b301412 pushed. No data or secret files tracked |
+| 2026-11-27 ~23:25 | owner | Jev billing check | console.typesafe.ai | prepaid, no overage possible |
+| 2026-11-27 ~23:26 | agent | Demo run: `get_clinic_profile` via MCP | local | jev_mode=mock, target repo placeholder |
+| 2026-11-27 ~23:26 | agent | Fetch allowlisted source (4th) | cms-r13946cp | same hash 1965adae1eb5…, already_known |
+| 2026-11-27 23:27 | agent | Fetch allowlisted source (5th) | cms-r13829cp | sha256 39136f0363d8…, dates 2026-06-30 / 2026-10-01 / 2026-10-05, matching the allowlist metadata |
+| 2026-11-27 23:27 | agent | `classify_update` ×2 | source versions 1, 2 | MOCK (no Jev call, no cost) |
+| 2026-11-27 ~23:28 | agent | Diff + simulate via MCP | v322r0 → v323r0, clinic-demo | 2,050 added; SIM-159bc7ea2fc3: SYN-CLM-0031 no_matching_edit → review |
+| 2026-11-27 ~23:28 | agent | `create_proposal` (local draft) | PROP-bac7c7739523 | digest bbbcd274d265…, placeholder repo, not published |
+| 2026-11-27 ~23:45 | agent | Independent oracle vs engine (local, reads licensed ZIPs, prints counts only) | v322r0, v323r0 | PASS: diff 2050/0/0, 62/62 claim results identical; deletion-exclusive variant also PASS |
+| 2026-11-27 ~23:47 | agent | Commit + `git push` (owner asked: push if evaluation is solid) | Randym3/claimwatch master | see git log |
 
 ## Counters (keep current)
 
@@ -36,5 +46,5 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 |---|---|---|
 | Live Jev calls | 0 | 3 per UTC day (D-018) |
 | GitHub issue creations | 0 | 1 per approved proposal |
-| CMS allowlisted fetches | 3 | 8 per investigation (spec guardrail) |
+| CMS allowlisted fetches | 5 | 8 per investigation (spec guardrail) |
 | Sprites created | 0 | 1 total |
