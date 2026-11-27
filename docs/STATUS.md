@@ -49,6 +49,8 @@ See the checklist in [HANDOFF.md](HANDOFF.md#remaining-checklist). Top items:
 
 ## Blockers
 
+- None for the Sprite itself. Note: the org also has a pre-existing Sprite `web-terminal` that this project didn't create. The owner decides whether to keep it (it may accrue storage cost)
+
 - Live Jev and GitHub calls only work from inside a Sprite (the gateway rejects calls from a laptop)
 
 ## Getting the PTP files onto the Sprite (Saturday)
@@ -66,7 +68,7 @@ It's untested whether these download without the license cookie. **The owner** t
 
 | Step | Result | When |
 |---|---|---|
-| Sprite created | | |
+| Sprite created | `claimwatch-hacksgiving` in org randy-meneses (Ubuntu 26.04, go1.27.3, Claude Code 2.1.319) | 2026-11-27 ~23:43Z |
 | MCP tools listed in /mcp | | |
 | CMS source fetched (hash) | R13946CP sha256 1965adae1eb5… (local Mac, not Sprite) | 2026-11-27T21:16Z |
 | Jev call | | |

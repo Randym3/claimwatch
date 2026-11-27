@@ -37,10 +37,18 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 23:27 | agent | `classify_update` ×2 | source versions 1, 2 | MOCK (no Jev call, no cost) |
 | 2026-11-27 ~23:28 | agent | Diff + simulate via MCP | v322r0 → v323r0, clinic-demo | 2,050 added; SIM-159bc7ea2fc3: SYN-CLM-0031 no_matching_edit → review |
 | 2026-11-27 ~23:28 | agent | `create_proposal` (local draft) | PROP-bac7c7739523 | digest bbbcd274d265…, placeholder repo, not published |
-| 2026-11-27 ~23:45 | agent | Independent oracle vs engine (local, reads licensed ZIPs, prints counts only) | v322r0, v323r0 | PASS: diff 2050/0/0, 62/62 claim results identical; deletion-exclusive variant also PASS |
-| 2026-11-27 ~23:47 | agent | Commit + `git push` (owner asked: push if evaluation is solid) | Randym3/claimwatch master | see git log |
-| 2026-11-27 ~23:55 | owner | Reviewed local draft PROP-bac7c7739523 | proposal show | retired, never to be published (D-023) |
-| 2026-11-27 ~23:57 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | review fixes, skill rule |
+| 2026-11-27 ~23:34 | agent | Independent oracle vs engine (local, reads licensed ZIPs, prints counts only) | v322r0, v323r0 | PASS: diff 2050/0/0, 62/62 claim results identical; deletion-exclusive variant also PASS |
+| 2026-11-27 23:36 | agent | Commit + `git push` (owner asked: push if evaluation is solid) | Randym3/claimwatch master | efec9e6 |
+| 2026-11-27 ~23:37 | owner | Reviewed local draft PROP-bac7c7739523 | proposal show | retired, never to be published (D-023) |
+| 2026-11-27 23:38 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | 6f448c2, review fixes, skill rule |
+| 2026-11-27 ~23:39 | agent | Downloaded and read the Sprite installer, then ran it | https://sprites.dev/install.sh (sha256 b0453e8fc2d5…) | sprite 2026-11-03 installed to ~/.local/bin; the installer verified the binary checksum |
+| 2026-11-27 ~23:40 | owner | `sprite login` (browser OAuth) | Fly.io | logged in; first org picker didn't take the Enter key |
+| 2026-11-27 ~23:42 | agent | `sprite login --force -o randy-meneses` (owner asked to help) | Fly.io | Sprite token created for org randy-meneses |
+| 2026-11-27 ~23:42 | agent | Observed a pre-existing Sprite `web-terminal` in the org | randy-meneses | not created by this project; left untouched |
+| 2026-11-27 ~23:43 | agent | **`sprite create -o randy-meneses --skip-console claimwatch-hacksgiving`** (owner asked) | Fly Sprites | created in 7.5 s. First billable resource |
+| 2026-11-27 ~23:44 | agent | `sprite exec` read-only tool check | claimwatch-hacksgiving | Ubuntu 26.04.1 x86_64, go1.27.3, Claude Code 2.1.319, python3 3.13, git, gh, make, sqlite3, curl, unzip; 8 vCPU, 15 GiB RAM, 99 GB disk |
+| 2026-11-27 23:45 | agent | Corrected estimated times on the rows above, using git commit times and `date -u` | docs/AUDIT_LOG.md | earlier estimates ran ahead of the real clock |
+| 2026-11-27 23:45 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | Sprite record, go.mod 1.27 |
 
 ## Counters (keep current)
 
@@ -49,4 +57,4 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | Live Jev calls | 0 | 3 per UTC day (D-018) |
 | GitHub issue creations | 0 | 1 per approved proposal |
 | CMS allowlisted fetches | 5 | 8 per investigation (spec guardrail) |
-| Sprites created | 0 | 1 total |
+| Sprites created | 1 (claimwatch-hacksgiving) | 1 total |

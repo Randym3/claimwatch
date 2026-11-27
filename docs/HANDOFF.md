@@ -60,10 +60,10 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - [ ] Optional: record the Sprites rates in STATUS
 
 ### Sat Nov 28: qualifying day (protect it)
-- [ ] Owner: install the Sprite CLI and create **one** Sprite, `claimwatch-hacksgiving` (log it in AUDIT_LOG)
+- [x] Sprite CLI installed (2026-11-03) and Sprite `claimwatch-hacksgiving` created in org `randy-meneses` (2026-11-27 ~23:43Z). Run commands with `sprite exec --no-stdin -s claimwatch-hacksgiving -- …` or `sprite console -s claimwatch-hacksgiving`
 - [ ] Owner: in the Fly dashboard, add the GitHub connector (grant only that Sprite; path allow `/repos/Randym3/claimwatch/issues*`) and the TypeSafe connector (paste the key in the dashboard only)
 - [ ] In the Sprite: clone the repo (private, so it needs GitHub access, or make it public after a secret scan), then `make build && make test`
-- [ ] Owner: get the 4 PTP ZIPs onto the Sprite (direct `files/zip/...` paths are in STATUS; the agent must not automate this). Verify SHA-256 against STATUS
+- [ ] Owner: get the 4 PTP ZIPs onto the Sprite, either with `sprite file push` from `~/claimwatch-data/ptp/` on the Mac (a copy of the owner's own licensed download) or with the direct `files/zip/...` paths in STATUS. The agent must not automate a CMS download. Verify SHA-256 against STATUS
 - [ ] `init --demo`, import both versions, then `make verify-real` must PASS (diff 2,050; 62/62 claim results)
 - [ ] Discover gateway URLs with `curl -s https://api.sprites.dev/v1/gateway/list`. Set `CLAIMWATCH_JEV=live`, `CLAIMWATCH_JEV_BASE_URL`, `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch` and `CLAIMWATCH_GITHUB_GATEWAY_URL`
 - [ ] Run the demo prompt in Claude inside the Sprite (expect 1 live Jev call)

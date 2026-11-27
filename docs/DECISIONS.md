@@ -29,6 +29,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-021 | 2026-11-27 | Proposals list the 10 largest code families, not all of them | active |
 | D-022 | 2026-11-27 | An independent Python oracle must match the engine before publishing | active |
 | D-023 | 2026-11-27 | Local draft PROP-bac7c7739523 is never published; counts in proposals must come from tool output | active |
+| D-024 | 2026-11-27 | go.mod requires `go 1.27`, not 1.27.4, to match the Sprite's go1.27.3 | active |
 
 ---
 
@@ -128,3 +129,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 ### D-023: Retire the first local draft; numbers come from tool output
 - **Decision:** PROP-bac7c7739523 stays a local artifact and is never published. The `investigate-billing` skill now requires every count or proportion in a proposal to come from a tool result in the same run.
 - **Evidence:** owner review on 2026-11-27. The draft said "most added edits pair new 093xx/094xx codes with the clinic's E/M… codes". Computed from `top_code_families`: 2,044 of 2,050 involve new 091xx–094xx codes, and only 855 (41%) pair a new code with a family the clinic already bills. The draft also predates D-021 and targets the placeholder repo.
+
+### D-024: Relax the Go version in go.mod
+- **Decision:** `go 1.27` instead of `go 1.27.4`.
+- **Why:** the Sprite ships go1.27.3, and with GOTOOLCHAIN=auto a 1.27.4 requirement would download a second toolchain. Nothing uses 1.27.4-only features. `make test` stays green locally on 1.27.4.
