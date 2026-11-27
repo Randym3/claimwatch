@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claimwatch",
+      "Bash(make build)",
+      "Bash(make test)",
+      "Bash(make help)",
+      "Bash(go build:*)",
+      "Bash(go test:*)",
+      "Bash(go vet:*)",
+      "Bash(gofmt:*)",
+      "Bash(go mod tidy)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(./bin/claimwatch status)",
+      "Bash(./bin/claimwatch proposal show:*)"
+    ],
+    "deny": [
+      "Bash(./bin/claimwatch proposal publish:*)",
+      "Bash(./bin/claimwatch proposal approve:*)",
+      "Bash(sprite destroy:*)",
+      "Bash(env)",
+      "Bash(printenv:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.claude/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gh/**)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(sprite create:*)",
+      "Bash(gh repo create:*)",
+      "Bash(curl:*)",
+      "Bash(sprite:*)"
+    ]
+  }
+}

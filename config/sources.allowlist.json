@@ -1,0 +1,31 @@
+{
+  "_note": "The only URLs fetch_official_source may retrieve. Exact match only, HTTPS only, redirects allowed only within www.cms.gov. Licensed PTP data files are NOT here: the owner downloads them manually after accepting the license.",
+  "sources": [
+    {
+      "id": "cms-r13946cp",
+      "publisher": "CMS",
+      "title": "Transmittal R13946CP: Quarterly Update to the NCCI PTP Edits, Version 33.0, Effective January 1, 2027",
+      "url": "https://www.cms.gov/medicare/regulations-guidance/transmittals/2026-transmittals/r13946cp",
+      "known_metadata": { "issue_date": "2026-09-17", "effective_date": "2027-01-01", "change_request": "14611", "ptp_version": "33.0" }
+    },
+    {
+      "id": "cms-r13946cp-pdf",
+      "publisher": "CMS",
+      "title": "R13946CP PDF",
+      "url": "https://www.cms.gov/files/document/r13946cp.pdf"
+    },
+    {
+      "id": "cms-r13829cp",
+      "publisher": "CMS",
+      "title": "Transmittal R13829CP: Quarterly Update to the NCCI PTP Edits, Version 32.3, Effective October 1, 2026",
+      "url": "https://www.cms.gov/medicare/regulations-guidance/transmittals/2026-transmittals/r13829cp",
+      "known_metadata": { "issue_date": "2026-06-30", "effective_date": "2026-10-01", "implementation_date": "2026-10-05", "change_request": "14516", "ptp_version": "32.3" }
+    },
+    {
+      "id": "cms-ptp-landing",
+      "publisher": "CMS",
+      "title": "Medicare NCCI PTP Edits landing page (metadata only, no licensed downloads)",
+      "url": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits"
+    }
+  ]
+}

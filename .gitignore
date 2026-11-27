@@ -1,0 +1,31 @@
+# Build output
+/bin/
+/exports/
+
+# Private runtime data (should live in ~/claimwatch-data, this is a safety net)
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Licensed CMS files: NEVER commit
+*.zip
+*.xlsx
+*.xls
+*PTP*.txt
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets*
+
+# Logs and OS junk
+*.log
+.DS_Store
+
+# Local Claude settings
+.claude/settings.local.json

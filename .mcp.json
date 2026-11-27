@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "claimwatch": {
+      "type": "stdio",
+      "command": "./bin/claimwatch",
+      "args": ["mcp"]
+    }
+  }
+}
