@@ -1,0 +1,88 @@
+# Handoff for the next agent
+
+Read this first if you're picking up ClaimWatch in a new session. Then read, in order: `CLAUDE.md` (hard rules), `MVP_OVERRIDES.md` (scope), `docs/STATUS.md` (live state), `docs/DECISIONS.md` (why things are the way they are) and `docs/AUDIT_LOG.md` (what has touched the outside world).
+
+## What this is
+
+ClaimWatch is a Hacksgiving 2026 entry, due **before midnight PST on Sun Nov 29**, with the owner's target of **6pm**. Claude Code is the reasoning agent. A Go MCP server (`./bin/claimwatch mcp`) provides 6 deterministic tools. The qualifying minimum is ClaimWatch running on one real Fly.io Sprite plus one real Sprites connector call: the owner-approved GitHub issue.
+
+## Keep these files current as you work
+
+| File | What goes in it | Rule |
+|---|---|---|
+| `docs/STATUS.md` | Current state: done, next, blockers, live evidence | Edit freely to match reality |
+| `docs/DECISIONS.md` | One entry per decision, with evidence | Append only. Supersede, don't rewrite |
+| `docs/AUDIT_LOG.md` | Network, account, license, git-remote and billing actions, plus anything blocked or refused | Append only, UTC, no secrets |
+| `docs/HANDOFF.md` | This file: orientation and the remaining checklist | Update the checklist when an item finishes |
+
+## Repo map
+
+```text
+cmd/claimwatch/        owner CLI + `mcp` subcommand
+config/                fictional clinic profile + CMS URL allowlist (embedded)
+fixtures/              31 synthetic clinic claims, 10 fictional claims, FX rule fixtures
+internal/ptp/          CMS PTP TXT/ZIP parser (multi-file, CRLF, size and traversal caps)
+internal/rules/        versioned rule rows, diff, active-date logic
+internal/claims/       synthetic claim gate + simulator
+internal/source/       allowlisted fetcher, date extraction
+internal/classify/     Jev adapter (mock / live via Sprites gateway)
+internal/proposal/     local draft + digest
+internal/github/       owner-only issue publisher via Sprites gateway
+internal/mcpserver/    the 6 MCP tools
+```
+
+## How to run (local)
+
+```bash
+make test && make build
+./bin/claimwatch init --demo
+./bin/claimwatch import-ptp --file ~/claimwatch-data/ptp/v322r0 --version v322r0 --replace
+./bin/claimwatch import-ptp --file ~/claimwatch-data/ptp/v323r0 --version v323r0 --replace
+./bin/claimwatch status
+./bin/claimwatch check --set clinic-demo --version v323r0
+```
+
+Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the demo prompt from MVP_OVERRIDES §7.
+
+## Current state (2026-11-27 evening)
+
+- **Done and verified locally:** all 6 tools, owner CLI, real CMS fetch of R13946CP, real v32.2/v32.3 import, diff (2,050 added), simulation (SYN-CLM-0031 `no_matching_edit` → `review`), `make test` green, pushed to private `Randym3/claimwatch` `master`.
+- **Built but never run live:** the Jev live adapter and the GitHub publisher. Both are tested only against local stubs. The Sprites gateway rejects calls from outside a Sprite.
+- **Not started:** the Sprite and connectors, the Claude-driven demo run, the video and the submission.
+
+## Remaining checklist
+
+### Fri Nov 27 (owner)
+- [ ] Check in console.typesafe.ai whether Jev overages can happen once the $4 runs out
+- [ ] Run the local Claude-driven demo and review the draft proposal
+- [ ] Optional: record the Sprites rates in STATUS
+
+### Sat Nov 28: qualifying day (protect it)
+- [ ] Owner: install the Sprite CLI and create **one** Sprite, `claimwatch-hacksgiving` (log it in AUDIT_LOG)
+- [ ] Owner: in the Fly dashboard, add the GitHub connector (grant only that Sprite; path allow `/repos/Randym3/claimwatch/issues*`) and the TypeSafe connector (paste the key in the dashboard only)
+- [ ] In the Sprite: clone the repo (private, so it needs GitHub access, or make it public after a secret scan), then `make build && make test`
+- [ ] Owner: get the 4 PTP ZIPs onto the Sprite (direct `files/zip/...` paths are in STATUS; the agent must not automate this). Verify SHA-256 against STATUS
+- [ ] `init --demo`, import both versions, and confirm the diff and simulation match the local numbers
+- [ ] Discover gateway URLs with `curl -s https://api.sprites.dev/v1/gateway/list`. Set `CLAIMWATCH_JEV=live`, `CLAIMWATCH_JEV_BASE_URL`, `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch` and `CLAIMWATCH_GITHUB_GATEWAY_URL`
+- [ ] Run the demo prompt in Claude inside the Sprite (expect 1 live Jev call)
+- [ ] Owner: exit Claude, run `proposal show`, then `proposal publish ID --digest SHA`. Screenshot the issue (**qualifying moment**)
+- [ ] Record the Sprite name, `/mcp` listing, Jev model and issue URL in STATUS "Live evidence" and in AUDIT_LOG
+
+### Sun Nov 29
+- [ ] Polish the README with real results. Run a final secret scan, then make the repo public
+- [ ] Record the 2–3 min video by 2pm. Post it tagging @flydotio
+- [ ] Submit the Google Form by 6pm PST (code link, demo link, 1–2 sentences, mentioning only what worked)
+- [ ] After submitting: export anything worth keeping, then the owner runs `sprite destroy` (check the exact name). Check the Fly bill on Dec 1
+
+### Stretch (only after the Saturday demo works)
+- [ ] Import the f2 tables (covers 36415 venipuncture as column 1, turning 3 `unknown` claims into real results)
+- [ ] Verify D-012 (deletion-date semantics) against CMS NCCI documentation
+- [ ] Slack notification via the first-party connector (Sunday at the earliest)
+
+## Gotchas
+
+- Licensed CMS files and derived rows live **only** in `~/claimwatch-data`. The CLI refuses data dirs or import files inside a git checkout.
+- Never run `proposal publish` yourself. It's denied in `.claude/settings.json` and reserved for the owner.
+- A schema change requires deleting `~/claimwatch-data/claimwatch.db*` and re-running `init --demo` plus both imports. Only migrations that add columns are automatic.
+- Mock Jev output is labeled MOCK. Never describe it as a live classification.
+- Cut order if behind: Slack, then Jev, then polish. Never cut the Sprite plus GitHub issue.

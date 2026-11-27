@@ -24,7 +24,11 @@ ClaimWatch is a personal healthcare billing agent and Hacksgiving 2026 entry. Yo
 
 ## Working style
 
-- Keep `docs/STATUS.md` current: done, next, blockers, decisions.
+- Start a session by reading `docs/HANDOFF.md`. Keep these current as you work, in the same change as the work:
+  - `docs/STATUS.md`: current state (done, next, blockers, live evidence).
+  - `docs/DECISIONS.md`: append a `D-0xx` entry for every decision, with its evidence. Supersede old entries; never rewrite them.
+  - `docs/AUDIT_LOG.md`: append a UTC row for every network fetch, account or license action, git remote action, metered call, and anything blocked or refused. Keep the counters current. No secrets.
+  - `docs/HANDOFF.md`: tick off checklist items and update "Current state".
 - Prefer small, tested steps. `make test` must stay green.
 - Ask the owner only for real blockers, with the exact evidence.
 - Go: standard library first, pinned dependencies, `log/slog` to stderr. Stdout is reserved for MCP in `claimwatch mcp` mode.
