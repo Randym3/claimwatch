@@ -50,7 +50,9 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - **Built but never run live:** the Jev live adapter and the GitHub publisher. Both are tested only against local stubs. The Sprites gateway rejects calls from outside a Sprite.
 - **Local Claude-driven demo:** done 2026-11-27 (mock Jev), draft PROP-bac7c7739523.
 - **Sprite ready (2026-11-27):** repo, data, imports and verify-real all done; connectors live; `~/claimwatch.env` holds the live settings.
-- **Not started:** the live Claude run on the Sprite, the published issue, the video and the submission.
+- **Qualifying run done (2026-11-28 00:12Z):** live Jev triage + GitHub issue #1 from the Sprite.
+- **Not started:** the video, README polish, making the repo public, social post, submission, cleanup.
+- **Sprite repo copy:** at 78d0ef6 plus uncommitted doc edits by the Sprite session. The Mac copy is canonical: re-bundle and run `git checkout -- docs/ && git pull` from the bundle on the Sprite before any further work there.
 
 ## Remaining checklist
 
@@ -67,9 +69,9 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - [x] PTP ZIPs copied Mac → Sprite with `sprite file push` (not a CMS download). SHA-256 match STATUS
 - [x] `init --demo`, both imports, `make verify-real` PASS on the Sprite (2,050; 62/62)
 - [x] Gateway URLs discovered (in STATUS). Set them in the Sprite shell before the run: `CLAIMWATCH_JEV=live`, `CLAIMWATCH_JEV_BASE_URL`, `CLAIMWATCH_GITHUB_REPO=Randym3/claimwatch`, `CLAIMWATCH_GITHUB_GATEWAY_URL`
-- [ ] Owner: `sprite console -s claimwatch-hacksgiving`, then `cd ~/claimwatch && . ~/claimwatch.env && claude`, `/login` (normal login, no API key), `/mcp` to see `claimwatch`, then paste the demo prompt (MVP_OVERRIDES §7). Expect 1–2 live Jev calls
-- [ ] Owner: exit Claude, run `proposal show`, then `proposal publish ID --digest SHA`. Screenshot the issue (**qualifying moment**)
-- [ ] Record the Sprite name, `/mcp` listing, Jev model and issue URL in STATUS "Live evidence" and in AUDIT_LOG
+- [x] Demo prompt run in Claude inside the Sprite (2026-11-28 00:04Z): 1 live Jev call (jev-1.14.0); corrected draft PROP-051b6d2051ef. To re-run: `sprite console -s claimwatch-hacksgiving`, `cd ~/claimwatch && . ~/claimwatch.env && claude`
+- [x] Owner published PROP-051b6d2051ef → **https://github.com/Randym3/claimwatch/issues/1** (2026-11-28 00:12:38Z). **Qualifying moment done.** Owner: screenshot the issue
+- [x] Live evidence recorded in STATUS and AUDIT_LOG
 
 ### Sun Nov 29
 - [ ] Polish the README with real results. Run a final secret scan, then make the repo public

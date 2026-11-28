@@ -63,13 +63,24 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 ~23:57 | agent | `init --demo`, import v322r0 + v323r0, `make verify-real` on the Sprite | claimwatch-hacksgiving | 539,478 / 541,842 rows kept, 0 rejected, 0 dups; PASS 2050/0/0, 62/62 |
 | 2026-11-27 ~23:57 | agent | Wrote `/home/sprite/claimwatch.env` (gateway URLs, repo, Jev live; no secrets) | claimwatch-hacksgiving | outside the repo |
 | 2026-11-27 23:58 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | Sprite setup records |
+| 2026-11-28 00:01 | owner | `sprite console`, then `claude` in the Sprite (auto mode chosen over the preinstalled bypass default) | claimwatch-hacksgiving | `/mcp`: claimwatch connected, 6 tools |
+| 2026-11-28 00:04 | agent (Sprite) | Fetch allowlisted source | cms-r13946cp | sha256 1965adae1eb5… (unchanged); dates 2026-09-17 / 2027-01-01 / 2027-01-04 |
+| 2026-11-28 00:04:46 | agent (Sprite) | **Live Jev call** via the Sprites TypeSafe connector | classify_update, source_version_id 1 | jev-1.14.0, 837 input tokens; ptp_change conf 1.0; relevant 0.97; eng review 0.94; enough info 0.04 |
+| 2026-11-28 ~00:05 | agent (Sprite) | Diff + simulate + draft | PROP-4b95ff14c1c3 | **retired** (said 4 claims unknown from f2; really 3 + 1 missing date). Never published (D-027) |
+| 2026-11-28 ~00:08 | agent (Sprite) | `make verify-real`, `claimwatch check` | Sprite | PASS 2050/0/0, 62/62; unknowns: 0003, 0021, 0022 R-PAIR-NOT-IMPORTED; 0030 R-MISSING-DATE |
+| 2026-11-28 ~00:09 | agent (Sprite) | Corrected draft (cached Jev result, no new calls) | PROP-051b6d2051ef | digest 4137321203df…; target Randym3/claimwatch |
+| 2026-11-28 ~00:11 | agent (Mac) | Line-by-line review of PROP-051b6d2051ef (owner pasted `proposal show`) | — | numbers match tool output; no licensed pairs; OK to publish |
+| 2026-11-28 00:12:38 | **owner** | **`proposal publish PROP-051b6d2051ef --digest 4137…`** (typed ID to confirm) via the Sprites GitHub connector | Randym3/claimwatch | **Issue #1 created**: https://github.com/Randym3/claimwatch/issues/1. Qualifying connector write |
+| 2026-11-28 00:12 | agent (Mac) | `gh issue view 1` (read-only) | Randym3/claimwatch | open, by Randym3, marker present, Jev line present; 1 issue total (no duplicate) |
+| 2026-11-28 00:13 | agent (Mac) | Folded the Sprite session's evidence into the Mac docs (the Mac copy is canonical; the Sprite's uncommitted doc edits will be overwritten at the next sync) | docs/ | |
+| 2026-11-28 00:14 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | live-run evidence, issue #1 |
 
 ## Counters (keep current)
 
 | Metered or external call | Count so far | Limit |
 |---|---|---|
-| Live Jev calls | 0 | 3 per UTC day (D-018) |
-| GitHub issue creations | 0 | 1 per approved proposal |
+| Live Jev calls | 1 (2026-11-28 00:04:46Z) | 3 per UTC day (D-018) |
+| GitHub issue creations | 1 (issue #1, PROP-051b6d2051ef) | 1 per approved proposal |
 | GitHub read-only gateway calls | 2 | as needed (free) |
-| CMS allowlisted fetches | 5 | 8 per investigation (spec guardrail) |
+| CMS allowlisted fetches | 6 | 8 per investigation (spec guardrail) |
 | Sprites created | 1 (claimwatch-hacksgiving) | 1 total |

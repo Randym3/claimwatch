@@ -1,6 +1,6 @@
 # ClaimWatch status
 
-_Last updated: 2026-11-27 (Fri) evening_
+_Last updated: 2026-11-28 00:13Z. **Qualifying run done**: live on the Sprite, GitHub issue #1 published_
 
 Companion docs: [HANDOFF.md](HANDOFF.md) (orientation and remaining checklist), [DECISIONS.md](DECISIONS.md) (why), [AUDIT_LOG.md](AUDIT_LOG.md) (external actions).
 
@@ -44,8 +44,7 @@ Cleared to create the one Sprite. App guardrails: one Sprite, 3 live Jev calls p
 
 ## Built but not yet run live
 
-- Jev live adapter (`CLAIMWATCH_JEV=live`). Stub-tested only
-- GitHub publisher via the Sprites gateway. Stub-tested only
+- Nothing. Jev live and the GitHub publisher both ran for real on the Sprite on 2026-11-28
 
 ## Next
 
@@ -76,7 +75,9 @@ It's untested whether these download without the license cookie. **The owner** t
 |---|---|---|
 | Sprite created | `claimwatch-hacksgiving` in org randy-meneses (Ubuntu 26.04, go1.27.3, Claude Code 2.1.319) | 2026-11-27 ~23:43Z |
 | Repo + data on Sprite | master 78d0ef6 cloned from a git bundle; 4 PTP ZIPs copied, SHA-256 match; `make test` green; imports identical to local; `make verify-real` PASS (2050/0/0, 62/62) | 2026-11-27 ~23:57Z |
-| MCP tools listed in /mcp | | |
-| CMS source fetched (hash) | R13946CP sha256 1965adae1eb5… (local Mac, not Sprite) | 2026-11-27T21:16Z |
-| Jev call | | |
-| GitHub issue URL | | |
+| MCP tools listed in /mcp | `claimwatch` connected, 6 tools (Claude Code 2.1.319 in the Sprite) | 2026-11-28 ~00:01Z |
+| CMS source fetched (hash) | R13946CP sha256 1965adae1eb5… from inside the Sprite (same hash as the Mac fetch) | 2026-11-28T00:04:43Z |
+| Jev call | LIVE `jev-1.14.0` via the Sprites TypeSafe connector, 837 input tokens: ptp_change (conf 1.0), relevant P=0.97, eng review P=0.94, enough info P=0.04 | 2026-11-28T00:04:46Z |
+| Draft proposal | PROP-051b6d2051ef, digest 4137321203df06630047d6432979198c95ad8861225cefd81d5ecfd6bfda2e9a (PROP-4b95ff14c1c3 retired, D-027) | 2026-11-28 ~00:09Z |
+| Independent check on Sprite | `make verify-real` PASS: 2050/0/0, 62/62 | 2026-11-28 ~00:08Z |
+| GitHub issue URL | **https://github.com/Randym3/claimwatch/issues/1**. Published by the owner via the Sprites GitHub connector; verified with `gh` (open, marker present, no duplicate) | 2026-11-28T00:12:38Z |

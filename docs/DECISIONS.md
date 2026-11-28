@@ -32,6 +32,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-024 | 2026-11-27 | go.mod requires `go 1.27`, not 1.27.4, to match the Sprite's go1.27.3 | active |
 | D-025 | 2026-11-27 | Connectors limited by Sprite name prefix; GitHub scope is broad (no path rules in the dashboard) | active |
 | D-026 | 2026-11-27 | Jev gateway path `{base}/v1/systemone` confirmed by the Fly dashboard example (closes D-009 open item) | active |
+| D-027 | 2026-11-28 | Sprite draft PROP-4b95ff14c1c3 retired; PROP-051b6d2051ef published as issue #1 | active |
 
 ---
 
@@ -144,3 +145,8 @@ Status values: `active`, `superseded`, `needs-verification`.
 ### D-026: Jev gateway path confirmed
 - **Decision:** `CLAIMWATCH_JEV_BASE_URL` is the connector URL without `/v1`. The client appends `/v1/systemone`, with no Authorization header.
 - **Evidence:** the Fly dashboard API usage example for the TypeSafeAI connector shows `POST .../gateway/typesafe/<id>/v1/systemone`, with a body of `model`, `state` and `questions` (`noul`). That matches `internal/classify`.
+
+### D-027: Which Sprite draft was published
+- **Decision:** PROP-4b95ff14c1c3 is retired and never published. PROP-051b6d2051ef was reviewed line by line and published by the owner as issue #1.
+- **Why:** the first Sprite draft said 4 claims were unknown because of the missing f2 table. `claimwatch check` showed 3 (SYN-CLM-0003, 0021, 0022) plus 1 with a missing date (SYN-CLM-0030). The Sprite agent flagged its own unsupported lines (D-023 rule working). The corrected draft reused the cached live Jev result, so there was no second Jev call.
+- **Evidence:** `proposal show PROP-051b6d2051ef` output reviewed 2026-11-28 ~00:11Z; issue https://github.com/Randym3/claimwatch/issues/1.
