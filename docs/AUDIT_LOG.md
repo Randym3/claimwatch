@@ -74,6 +74,7 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-28 00:12 | agent (Mac) | `gh issue view 1` (read-only) | Randym3/claimwatch | open, by Randym3, marker present, Jev line present; 1 issue total (no duplicate) |
 | 2026-11-28 00:13 | agent (Mac) | Folded the Sprite session's evidence into the Mac docs (the Mac copy is canonical; the Sprite's uncommitted doc edits will be overwritten at the next sync) | docs/ | |
 | 2026-11-28 00:14 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | live-run evidence, issue #1 |
+| 2026-11-28 20:29 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | README rewrite, MIT LICENSE (D-028) |
 
 ## Counters (keep current)
 

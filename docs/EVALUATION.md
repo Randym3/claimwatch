@@ -4,7 +4,7 @@ ClaimWatch makes no payment predictions, so there's no "was the claim paid?" gro
 
 | # | Check | What it proves | How to run | Last result |
 |---|---|---|---|---|
-| 1 | Unit tests (~60) on fictional FX data | The engine follows its stated rules: indicator 0/1/9, effective and deletion boundaries, multi-period pairs, coverage → `unknown`, table-boundary shifts, digest, publish guards, the synthetic-only gate | `make test` | green, 2026-11-27 |
+| 1 | Unit tests (39 test functions, many table-driven) on fictional FX data | The engine follows its stated rules: indicator 0/1/9, effective and deletion boundaries, multi-period pairs, coverage → `unknown`, table-boundary shifts, digest, publish guards, the synthetic-only gate | `make test` | green, 2026-11-27 |
 | 2 | Import completeness | The parser read every row. The row counts must equal the record counts CMS prints in each download link, with 0 rows rejected | `claimwatch import-ptp …` output vs the CMS link text | v32.2 1,283,264 = 675,037 + 608,227 ✅, v32.3 1,287,696 = 675,157 + 612,539 ✅. The oracle finds 1 fully identical duplicate row per version, outside the clinic filter, so it's never imported |
 | 3 | **Independent oracle** | A separate Python implementation that reads the raw ZIPs, shares no code with Go, and must reproduce the diff and **every** per-claim result | `make verify-real` | diff 2,050 / 0 / 0 matches; 62/62 claim results identical, 2026-11-27 |
 | 4 | Sensitivity to open assumptions | Whether an unverified rule (D-012, deletion dates) could change any result | `make verify-real ORACLE_FLAGS=--deletion-exclusive` | 0 of 62 results change |

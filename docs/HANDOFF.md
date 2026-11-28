@@ -74,7 +74,9 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - [x] Live evidence recorded in STATUS and AUDIT_LOG
 
 ### Sun Nov 29
-- [ ] Polish the README with real results. Run a final secret scan, then make the repo public
+- [x] README rewritten with the live-run results (2026-11-28; every number checked against tool output; owner review pending)
+- [x] LICENSE: MIT (owner choice, 2026-11-28)
+- [ ] Run a final secret scan, then make the repo public
 - [ ] Record the 2–3 min video by 2pm. Post it tagging @flydotio
 - [ ] Submit the Google Form by 6pm PST (code link, demo link, 1–2 sentences, mentioning only what worked)
 - [ ] After submitting: export anything worth keeping, then the owner runs `sprite destroy` (check the exact name), removes both Fly connectors, and revokes the Fly GitHub app if no longer used. Check the Fly bill on Dec 1

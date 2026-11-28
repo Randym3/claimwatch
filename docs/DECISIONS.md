@@ -33,6 +33,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-025 | 2026-11-27 | Connectors limited by Sprite name prefix; GitHub scope is broad (no path rules in the dashboard) | active |
 | D-026 | 2026-11-27 | Jev gateway path `{base}/v1/systemone` confirmed by the Fly dashboard example (closes D-009 open item) | active |
 | D-027 | 2026-11-28 | Sprite draft PROP-4b95ff14c1c3 retired; PROP-051b6d2051ef published as issue #1 | active |
+| D-028 | 2026-11-28 | Code licensed MIT; CMS/AMA content explicitly excluded | active |
 
 ---
 
@@ -150,3 +151,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 - **Decision:** PROP-4b95ff14c1c3 is retired and never published. PROP-051b6d2051ef was reviewed line by line and published by the owner as issue #1.
 - **Why:** the first Sprite draft said 4 claims were unknown because of the missing f2 table. `claimwatch check` showed 3 (SYN-CLM-0003, 0021, 0022) plus 1 with a missing date (SYN-CLM-0030). The Sprite agent flagged its own unsupported lines (D-023 rule working). The corrected draft reused the cached live Jev result, so there was no second Jev call.
 - **Evidence:** `proposal show PROP-051b6d2051ef` output reviewed 2026-11-28 ~00:11Z; issue https://github.com/Randym3/claimwatch/issues/1.
+
+### D-028: License
+- **Decision:** the repo's code is MIT-licensed (`LICENSE`, copyright 2026 Randy Meneses). The README states that CMS NCCI files and AMA CPT content are not in the repo and keep their own terms.
+- **Why:** the repo becomes public for judging, and without a license nobody may reuse the code. The owner chose MIT over Apache 2.0 on 2026-11-28.
