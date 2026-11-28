@@ -8,7 +8,7 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 |---|---|---|---|---|
 | 2026-11-27 ~20:50 | agent | Read public page | https://fly.io/hacksgiving/ | Rules noted in D-002 and STATUS |
 | 2026-11-27 ~20:55 | agent | `brew install go` | local Mac | go1.27.4 darwin/arm64 |
-| 2026-11-27 21:01 | agent | `git init`, commit "Starter kit" | local repo | 38b509c |
+| 2026-11-27 21:01 | agent | `git init`, commit "Starter kit" | local repo | 3a16088 |
 | 2026-11-27 21:01 | agent | Create private data dir | `~/claimwatch-data/ptp/` | created |
 | 2026-11-27 ~21:02 | agent | Download Go modules | proxy.golang.org | go-sdk v1.8.0, modernc sqlite v1.63.0 (go.sum) |
 | 2026-11-27 ~21:10 | agent | Read public docs | fly.io/sprites/jev, docs.typesafe.ai, docs.fly.io connectors | Jev schema used in D-009 |
@@ -25,11 +25,11 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 22:27 | agent | Import CMS PTP | v322r0, v323r0 | 0 rejected, 0 duplicates (D-014) |
 | 2026-11-27 ~22:35 | agent | `rm` of temp files via shell variable | scratchpad | **Blocked** by safety check; re-run with a `${S:?}` guard |
 | 2026-11-27 ~22:45 | owner | Billing self-check | Fly / Claude / Jev dashboards | Fly personal $492, no expiry; Claude extra usage off; Jev $4 |
-| 2026-11-27 23:06 | agent | Commit (owner asked) | branch `mvp-local-build` | a1fa202. Secret scan clean |
+| 2026-11-27 23:06 | agent | Commit (owner asked) | branch `mvp-local-build` | 65396d0. Secret scan clean |
 | 2026-11-27 ~23:08 | agent | `gh repo create claimwatch --private` (owner asked) | github.com/Randym3/claimwatch | private, Issues on |
-| 2026-11-27 23:09 | agent | Commit, fast-forward `master`, `git push -u origin master` (owner asked) | Randym3/claimwatch | 32376f4 pushed. No data or secret files tracked |
+| 2026-11-27 23:09 | agent | Commit, fast-forward `master`, `git push -u origin master` (owner asked) | Randym3/claimwatch | 3b36876 pushed. No data or secret files tracked |
 | 2026-11-27 23:15 | agent | Added decision, audit and handoff logs; CLAUDE.md rule to keep them current (owner asked) | docs/ | local commit |
-| 2026-11-27 ~23:18 | agent | `git push` (owner asked) | Randym3/claimwatch master | b301412 pushed. No data or secret files tracked |
+| 2026-11-27 ~23:18 | agent | `git push` (owner asked) | Randym3/claimwatch master | 889fd3d pushed. No data or secret files tracked |
 | 2026-11-27 ~23:25 | owner | Jev billing check | console.typesafe.ai | prepaid, no overage possible |
 | 2026-11-27 ~23:26 | agent | Demo run: `get_clinic_profile` via MCP | local | jev_mode=mock, target repo placeholder |
 | 2026-11-27 ~23:26 | agent | Fetch allowlisted source (4th) | cms-r13946cp | same hash 1965adae1eb5…, already_known |
@@ -38,9 +38,9 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 ~23:28 | agent | Diff + simulate via MCP | v322r0 → v323r0, clinic-demo | 2,050 added; SIM-159bc7ea2fc3: SYN-CLM-0031 no_matching_edit → review |
 | 2026-11-27 ~23:28 | agent | `create_proposal` (local draft) | PROP-bac7c7739523 | digest bbbcd274d265…, placeholder repo, not published |
 | 2026-11-27 ~23:34 | agent | Independent oracle vs engine (local, reads licensed ZIPs, prints counts only) | v322r0, v323r0 | PASS: diff 2050/0/0, 62/62 claim results identical; deletion-exclusive variant also PASS |
-| 2026-11-27 23:36 | agent | Commit + `git push` (owner asked: push if evaluation is solid) | Randym3/claimwatch master | efec9e6 |
+| 2026-11-27 23:36 | agent | Commit + `git push` (owner asked: push if evaluation is solid) | Randym3/claimwatch master | 6f6cb84 |
 | 2026-11-27 ~23:37 | owner | Reviewed local draft PROP-bac7c7739523 | proposal show | retired, never to be published (D-023) |
-| 2026-11-27 23:38 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | 6f448c2, review fixes, skill rule |
+| 2026-11-27 23:38 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | 91bbf12, review fixes, skill rule |
 | 2026-11-27 ~23:39 | agent | Downloaded and read the Sprite installer, then ran it | https://sprites.dev/install.sh (sha256 b0453e8fc2d5…) | sprite 2026-11-03 installed to ~/.local/bin; the installer verified the binary checksum |
 | 2026-11-27 ~23:40 | owner | `sprite login` (browser OAuth) | Fly.io | logged in; first org picker didn't take the Enter key |
 | 2026-11-27 ~23:42 | agent | `sprite login --force -o randy-meneses` (owner asked to help) | Fly.io | Sprite token created for org randy-meneses |
@@ -57,7 +57,7 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-27 ~23:51 | agent | From the Sprite: `GET /v1/gateway/list`, GitHub `GET /user`, `GET /repos/Randym3/claimwatch` (read-only) | Sprites gateway, GitHub | all 200; login Randym3; repo private, Issues on |
 | 2026-11-27 23:52 | agent | Closed the Chrome tab it opened | Chrome | |
 | 2026-11-27 23:52 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | connector records, SECURITY correction |
-| 2026-11-27 ~23:53 | agent | `git bundle` of master (78d0ef6) pushed with `sprite file push`, cloned on the Sprite | claimwatch-hacksgiving:/home/sprite/claimwatch | committed history only; origin set to GitHub URL |
+| 2026-11-27 ~23:53 | agent | `git bundle` of master (279af6f) pushed with `sprite file push`, cloned on the Sprite | claimwatch-hacksgiving:/home/sprite/claimwatch | committed history only; origin set to GitHub URL |
 | 2026-11-27 ~23:54 | agent | `make build && make test` on the Sprite | claimwatch-hacksgiving | green on go1.27.3, no toolchain download |
 | 2026-11-27 ~23:56 | agent | Copied the owner's licensed PTP ZIPs Mac → Sprite (`sprite file push`, not a CMS download) | /home/sprite/claimwatch-data/ptp | 4 files, SHA-256 identical to the Mac copies and STATUS |
 | 2026-11-27 ~23:57 | agent | `init --demo`, import v322r0 + v323r0, `make verify-real` on the Sprite | claimwatch-hacksgiving | 539,478 / 541,842 rows kept, 0 rejected, 0 dups; PASS 2050/0/0, 62/62 |
@@ -75,6 +75,11 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-28 00:13 | agent (Mac) | Folded the Sprite session's evidence into the Mac docs (the Mac copy is canonical; the Sprite's uncommitted doc edits will be overwritten at the next sync) | docs/ | |
 | 2026-11-28 00:14 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | live-run evidence, issue #1 |
 | 2026-11-28 20:29 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | README rewrite, MIT LICENSE (D-028) |
+| 2026-11-28 20:32 | agent | Pre-public scan of all 11 commits (secrets, data files, PHI-like fields, code pairs, connection IDs, author emails) + `gh issue view 1` (read-only) | Randym3/claimwatch | no secrets, no data files; findings: 2 connector IDs, 1 specific code pair, personal commit email. Repo still private |
+| 2026-11-28 20:34 | agent | `gh api user` (read-only) for the GitHub noreply address | api.github.com | |
+| 2026-11-28 20:34 | agent | Backup bundle of all refs before rewrite | ~/claimwatch-backups/ (outside git) | holds the pre-rewrite history; keep private |
+| 2026-11-28 20:34 | agent | History rewrite of master, 11 commits (owner approved, D-029): connector IDs → `<connection_id>`, one specific code pair → code families, commit email → GitHub noreply | local master | code files byte-identical; only 3 docs changed; SHA references in docs updated to new commits |
+| 2026-11-28 20:34 | agent | `git push --force-with-lease` (owner approved the rewrite) | Randym3/claimwatch master | replaces remote history |
 
 ## Counters (keep current)
 

@@ -52,7 +52,7 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - **Sprite ready (2026-11-27):** repo, data, imports and verify-real all done; connectors live; `~/claimwatch.env` holds the live settings.
 - **Qualifying run done (2026-11-28 00:12Z):** live Jev triage + GitHub issue #1 from the Sprite.
 - **Not started:** the video, README polish, making the repo public, social post, submission, cleanup.
-- **Sprite repo copy:** at 78d0ef6 plus uncommitted doc edits by the Sprite session. The Mac copy is canonical: re-bundle and run `git checkout -- docs/ && git pull` from the bundle on the Sprite before any further work there.
+- **Sprite repo copy:** at 279af6f plus uncommitted doc edits by the Sprite session. The Mac copy is canonical: re-bundle and run `git checkout -- docs/ && git pull` from the bundle on the Sprite before any further work there.
 
 ## Remaining checklist
 
@@ -76,7 +76,8 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 ### Sun Nov 29
 - [x] README rewritten with the live-run results (2026-11-28; every number checked against tool output; owner review pending)
 - [x] LICENSE: MIT (owner choice, 2026-11-28)
-- [ ] Run a final secret scan, then make the repo public
+- [x] Final secret scan of all history (2026-11-28): no secrets or data files. History rewritten to remove connector IDs, one named code pair and the personal email (D-029); force-pushed
+- [ ] Owner: make the repo public (GitHub → Settings → Danger Zone → Change visibility)
 - [ ] Record the 2–3 min video by 2pm. Post it tagging @flydotio
 - [ ] Submit the Google Form by 6pm PST (code link, demo link, 1–2 sentences, mentioning only what worked)
 - [ ] After submitting: export anything worth keeping, then the owner runs `sprite destroy` (check the exact name), removes both Fly connectors, and revokes the Fly GitHub app if no longer used. Check the Fly bill on Dec 1

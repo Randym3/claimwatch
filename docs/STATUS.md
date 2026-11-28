@@ -20,7 +20,7 @@ Cleared to create the one Sprite. App guardrails: one Sprite, 3 live Jev calls p
 ## Done
 
 - **Environment:** Go 1.27.4 (Homebrew). Deps pinned (D-004). Private data dir `~/claimwatch-data/`
-- **Repo:** https://github.com/Randym3/claimwatch (private, Issues on). `master` pushed at 32376f4
+- **Repo:** https://github.com/Randym3/claimwatch (private, Issues on). `master` pushed at 3b36876
 - **Build:** `make test` green (gofmt, vet, tests for parser, rules, simulator, fetch, Jev, proposal, publish, MCP protocol)
 - **MCP tools (6):** `get_clinic_profile`, `fetch_official_source`, `classify_update`, `diff_rule_versions`, `simulate_claims`, `create_proposal`. Verified over stdio
 - **Owner CLI:** `init --demo`, `import-ptp`, `status`, `diff`, `simulate`, `check`, `proposal list|show|publish`
@@ -74,7 +74,7 @@ It's untested whether these download without the license cookie. **The owner** t
 | Step | Result | When |
 |---|---|---|
 | Sprite created | `claimwatch-hacksgiving` in org randy-meneses (Ubuntu 26.04, go1.27.3, Claude Code 2.1.319) | 2026-11-27 ~23:43Z |
-| Repo + data on Sprite | master 78d0ef6 cloned from a git bundle; 4 PTP ZIPs copied, SHA-256 match; `make test` green; imports identical to local; `make verify-real` PASS (2050/0/0, 62/62) | 2026-11-27 ~23:57Z |
+| Repo + data on Sprite | master 279af6f cloned from a git bundle; 4 PTP ZIPs copied, SHA-256 match; `make test` green; imports identical to local; `make verify-real` PASS (2050/0/0, 62/62) | 2026-11-27 ~23:57Z |
 | MCP tools listed in /mcp | `claimwatch` connected, 6 tools (Claude Code 2.1.319 in the Sprite) | 2026-11-28 ~00:01Z |
 | CMS source fetched (hash) | R13946CP sha256 1965adae1eb5… from inside the Sprite (same hash as the Mac fetch) | 2026-11-28T00:04:43Z |
 | Jev call | LIVE `jev-1.14.0` via the Sprites TypeSafe connector, 837 input tokens: ptp_change (conf 1.0), relevant P=0.97, eng review P=0.94, enough info P=0.04 | 2026-11-28T00:04:46Z |

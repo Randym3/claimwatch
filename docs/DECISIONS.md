@@ -34,6 +34,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-026 | 2026-11-27 | Jev gateway path `{base}/v1/systemone` confirmed by the Fly dashboard example (closes D-009 open item) | active |
 | D-027 | 2026-11-28 | Sprite draft PROP-4b95ff14c1c3 retired; PROP-051b6d2051ef published as issue #1 | active |
 | D-028 | 2026-11-28 | Code licensed MIT; CMS/AMA content explicitly excluded | active |
+| D-029 | 2026-11-28 | Rewrite history before going public: drop connector IDs, the one named code pair, and the personal commit email | active |
 
 ---
 
@@ -115,7 +116,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 
 ### D-019: Git flow
 - **Decision:** work happens on a branch, then is fast-forwarded into `master`. The repo `Randym3/claimwatch` stays private until a secret scan on Sunday.
-- **Evidence:** commits 38b509c, a1fa202 and 32376f4, pushed 2026-11-27.
+- **Evidence:** commits 3a16088, 65396d0 and 3b36876, pushed 2026-11-27.
 
 ### D-020: Jev is cleared for live use
 - **Decision:** live Jev calls are allowed on the Sprite under the D-018 guardrails.
@@ -155,3 +156,9 @@ Status values: `active`, `superseded`, `needs-verification`.
 ### D-028: License
 - **Decision:** the repo's code is MIT-licensed (`LICENSE`, copyright 2026 Randy Meneses). The README states that CMS NCCI files and AMA CPT content are not in the repo and keep their own terms.
 - **Why:** the repo becomes public for judging, and without a license nobody may reuse the code. The owner chose MIT over Apache 2.0 on 2026-11-28.
+
+### D-029: History rewrite before going public
+- **Decision:** rewrite all 11 commits on master and force-push, so the public history has no Fly connector IDs, no individually named licensed code pair (now "a new 093xx code + a 992xx office visit"), and the GitHub noreply address instead of a personal email. The repo's local git config now uses the noreply address.
+- **Why:** the pre-public scan found no secrets or data files, but found these three. Connector IDs aren't credentials, yet there's no reason to publish them. Naming one pair broke the families-only rule for public text. The owner chose a rewrite over fixing current files only.
+- **Evidence:** after the rewrite, 0 matches for either ID or the pair in `git log -p master`; non-doc files identical to the pre-rewrite tip; a backup bundle of the old history is kept outside git. Old commit SHAs in the docs were mapped to the new ones.
+- **Limit:** GitHub may keep the old, now unreferenced commits reachable by exact SHA until its own cleanup. The old IDs stop working when the connectors are removed after submission.
