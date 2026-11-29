@@ -98,6 +98,22 @@ claude               # .mcp.json registers ./bin/claimwatch mcp; ask it to inves
 
 `curl -s https://api.sprites.dev/v1/gateway/list` from inside the Sprite shows your connection IDs.
 
+### Use it from your phone
+
+You don't have to sit at a terminal. Claude Code's [Remote Control](https://code.claude.com/docs/en/remote-control) makes the Claude session on the Sprite show up in the Claude phone app (Code tab):
+
+```bash
+sprite exec -s claimwatch-hacksgiving --tty -- bash -lc 'cd ~/claimwatch && . ~/claimwatch.env && claude --remote-control "ClaimWatch"'
+```
+
+If you're already inside `sprite console`, skip `sprite exec` and run `cd ~/claimwatch && . ~/claimwatch.env && claude --remote-control "ClaimWatch"` directly. Never run the `sprite` CLI *inside* the Sprite: it logs in to Fly and stores a Fly token on the Sprite's disk.
+
+Answer `y` to "Enable Remote Control?", then open the **ClaimWatch** session in the app and ask in plain English. It's the same session, the same 6 tools and the same rules. This needs a claude.ai login; API keys don't work for Remote Control.
+
+- **Keep that terminal open.** A Sprite pauses about 30 seconds after the last activity, and a paused Sprite can't hear the phone. The running `--tty` session counts as activity.
+- **Publishing still happens at a terminal.** From the phone you can investigate and draft. `proposal publish` stays denied to the agent, so the owner runs it in `sprite console`.
+- We chose this over a Discord or Telegram bot because that bot's token would live on the Sprite's disk, and its chat replies would mean the agent sends messages. Both break project rules ([D-030](docs/DECISIONS.md)).
+
 ## Honest limits
 
 - **Only practitioner PTP edits.** Not MUE, coverage, payer contracts or documentation review. A code being "in range" doesn't mean it's covered or payable.

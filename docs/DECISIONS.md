@@ -35,6 +35,7 @@ Status values: `active`, `superseded`, `needs-verification`.
 | D-027 | 2026-11-28 | Sprite draft PROP-4b95ff14c1c3 retired; PROP-051b6d2051ef published as issue #1 | active |
 | D-028 | 2026-11-28 | Code licensed MIT; CMS/AMA content explicitly excluded | active |
 | D-029 | 2026-11-28 | Rewrite history before going public: drop connector IDs, the one named code pair, and the personal commit email | active |
+| D-030 | 2026-11-29 | Phone access via Claude Code Remote Control, not a Discord/Telegram bot | active |
 
 ---
 
@@ -162,3 +163,9 @@ Status values: `active`, `superseded`, `needs-verification`.
 - **Why:** the pre-public scan found no secrets or data files, but found these three. Connector IDs aren't credentials, yet there's no reason to publish them. Naming one pair broke the families-only rule for public text. The owner chose a rewrite over fixing current files only.
 - **Evidence:** after the rewrite, 0 matches for either ID or the pair in `git log -p master`; non-doc files identical to the pre-rewrite tip; a backup bundle of the old history is kept outside git. Old commit SHAs in the docs were mapped to the new ones.
 - **Limit:** GitHub may keep the old, now unreferenced commits reachable by exact SHA until its own cleanup. The old IDs stop working when the connectors are removed after submission.
+
+### D-030: Phone access
+- **Decision:** to use ClaimWatch away from a terminal, run the Sprite's Claude session with `claude --remote-control "ClaimWatch"` inside a `sprite exec --tty` session and use it from the Claude phone app. No code changes. Publishing stays an owner terminal step.
+- **Why:** the owner chose it. A Claude Code channels bot (Discord or Telegram, research preview) stores its bot token at `~/.claude/channels/<app>/.env` on the Sprite, which breaks rule 2. Its chat replies would break rule 3. Remote Control uses the existing claude.ai login and adds no secret.
+- **Evidence:** code.claude.com/docs/en/channels and /remote-control; docs.fly.io/sprites lifecycle (pauses after about 30 s idle; a detached tmux isn't activity; a running TTY session is); Sprite check: Claude Code 2.1.332, tmux present.
+- **Deferred:** always-on (a Sprite service running `claude remote-control` plus a Tasks API heartbeat; costs credits while awake). A chat bot only with an explicit change to rules 2 and 3.

@@ -27,7 +27,8 @@ ClaimWatch is a hackathon demo. It uses **synthetic data only** and is designed 
 - **The GitHub connector is broader than ClaimWatch needs.** The OAuth grant has scopes `repo` and `read:org` (all of the owner's repos, read and write). The Fly dashboard (checked 2026-11-27) offers no per-path or per-repo restriction, only which Sprites may use a connection. Controls in place: the connection is limited to the Sprite name prefix `claimwatch-hacksgiving`; the app only ever POSTs to `/repos/<CLAIMWATCH_GITHUB_REPO>/issues` and only from the owner's `proposal publish`. The owner should remove the connector (or revoke the Fly app in GitHub settings) after the demo.
 - **The TypeSafe connector** forwards only `POST /v1/systemone` and `GET /v1/models` (Fly-enforced), is limited to the same Sprite prefix, and the TypeSafe account is prepaid ($4, no overage).
 - DNS-rebinding and private-address checks beyond the exact-URL allowlist are future work.
-- PTP deletion dates are treated as exclusive. Verify this against the CMS file notes.
+- PTP deletion dates are treated as inclusive (the last day an edit applies), inferred from the CMS files (D-012). Verify this against the CMS file notes.
+- **Remote Control (phone access, D-030)** stores the session transcript on Anthropic servers while connected. That's acceptable only because all data is synthetic. Anyone signed in to the owner's claude.ai account on a device can drive the session. No new credential is created, and publishing stays a terminal-only owner step.
 
 ## If real data appears
 

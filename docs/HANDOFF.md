@@ -77,7 +77,10 @@ Then start `claude` in the repo, run `/mcp` to see `claimwatch`, and paste the d
 - [x] README rewritten with the live-run results (2026-11-28; every number checked against tool output; owner review pending)
 - [x] LICENSE: MIT (owner choice, 2026-11-28)
 - [x] Final secret scan of all history (2026-11-28): no secrets or data files. History rewritten to remove connector IDs, one named code pair and the personal email (D-029); force-pushed
-- [ ] Owner: make the repo public (GitHub → Settings → Danger Zone → Change visibility)
+- [x] Repo made public by the owner (2026-11-28 20:38Z). Checked logged out: repo page and issue #1 load; GitHub detects the MIT license
+- [x] Phone access documented (README "Use it from your phone", D-030)
+- [x] Remote Control session started on the Sprite and reached from the phone (2026-11-29 ~04:45Z); claimwatch MCP connected
+- [ ] Owner: run the demo prompt from the phone while screen-recording (see `docs/DEMO.md`)
 - [ ] Record the 2–3 min video by 2pm. Post it tagging @flydotio
 - [ ] Submit the Google Form by 6pm PST (code link, demo link, 1–2 sentences, mentioning only what worked)
 - [ ] After submitting: export anything worth keeping, then the owner runs `sprite destroy` (check the exact name), removes both Fly connectors, and revokes the Fly GitHub app if no longer used. Check the Fly bill on Dec 1

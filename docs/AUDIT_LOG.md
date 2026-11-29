@@ -80,6 +80,16 @@ Actors: `owner` (Randy), `agent` (Claude Code in this repo).
 | 2026-11-28 20:34 | agent | Backup bundle of all refs before rewrite | ~/claimwatch-backups/ (outside git) | holds the pre-rewrite history; keep private |
 | 2026-11-28 20:34 | agent | History rewrite of master, 11 commits (owner approved, D-029): connector IDs → `<connection_id>`, one specific code pair → code families, commit email → GitHub noreply | local master | code files byte-identical; only 3 docs changed; SHA references in docs updated to new commits |
 | 2026-11-28 20:34 | agent | `git push --force-with-lease` (owner approved the rewrite) | Randym3/claimwatch master | replaces remote history |
+| 2026-11-28 20:36 | agent | Verified remote after force-push (`gh repo view`, `gh issue view 1`, commits API; read-only) | Randym3/claimwatch | master 9dad5ff; still PRIVATE; issue #1 open; only noreply emails |
+| 2026-11-28 20:36 | agent | Re-synced the Sprite copy: new bundle via `sprite file push`, fresh clone of master; old copy moved aside to `~/claimwatch.pre-rewrite` | claimwatch-hacksgiving | 9dad5ff, `make test` green, data dir untouched |
+| 2026-11-28 20:38 | **owner** | Changed repo visibility to public | Randym3/claimwatch | |
+| 2026-11-28 20:38 | agent | Checked logged out (`curl` repo page, issue #1, public API; read-only) | github.com | 200, 200; private=false, license MIT |
+| 2026-11-29 04:20 | agent | Read docs (read-only): Claude Code channels, Claude Code Remote Control, Fly Sprites lifecycle/services/keeping-running | code.claude.com, docs.fly.io | inputs to D-030 |
+| 2026-11-29 04:22 | agent | `sprite exec` read-only check: tmux present, Claude Code 2.1.332 has `remote-control` | claimwatch-hacksgiving | |
+| 2026-11-29 04:29 | owner | Ran the Mac-side `sprite exec` command **inside** the Sprite. The Sprite's `sprite` CLI logged in to Fly (org randy-meneses) and stored a Sprite token unencrypted in `~/.sprites/keyring/` on the Sprite | claimwatch-hacksgiving | unintended credential on the Sprite; value not read. Fix: `sprite logout` on the Sprite + revoke the token in the Fly dashboard |
+| 2026-11-29 04:31 | agent | `sprite exec` read-only listing of `~/.sprites` (names only, no contents) | claimwatch-hacksgiving | confirmed keyring created 04:29–04:30 |
+| 2026-11-29 04:45 | agent | Sprite `.claude/settings.local.json` (gitignored): `disabledMcpjsonServers: [claimwatch]` (from an accidental "Continue without") changed to `enabledMcpjsonServers: [claimwatch]` | claimwatch-hacksgiving | owner then saw `/mcp`: claimwatch ✔ 6 tools, under Remote Control |
+| 2026-11-29 04:48 | agent | Commit + `git push` (owner asked) | Randym3/claimwatch master | phone access docs (D-030), docs/DEMO.md, SECURITY fix (deletion dates inclusive) |
 
 ## Counters (keep current)
 
